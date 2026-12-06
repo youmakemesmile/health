@@ -3,122 +3,79 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>보건 건강 마을 · 2026 부천형 공동교육과정</title>
-<meta name="description" content="2026 부천형 공동교육과정 보건 32차시 건강 마을 지도 허브" />
+<title>보건 수업 지도 · 2026 공동교육과정</title>
+<meta name="description" content="2026 부천형 공동교육과정 보건 32차시 수업 지도 허브" />
 <style>
   :root{
-    --navy:#0A2545; --navy2:#0E2E5C; --cobalt:#1351AA; --cobalt2:#2563B0;
-    --sky:#3B82C4; --ink:#0C1A2E; --muted:#566688; --mint:#E8EFFB; --mint2:#CFDCF2;
-    --red:#DC2626; --line:#CFDCF2;
+    --cream:#F2EEE2; --paper:#FBF9F3; --ink:#2B2A26; --muted:#6B6456;
+    --accent:#C2410C; --accent2:#E07B3E; --line:#E4DECE; --cobalt:#1351AA;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;}
   body{
     font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
-    background:radial-gradient(120% 90% at 50% 0%, var(--cobalt) 0%, var(--navy) 60%);
-    min-height:100vh; color:var(--ink);
+    background:var(--cream); color:var(--ink);
   }
-  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px;}
-  .eyebrow{display:flex;align-items:center;gap:8px;color:#B7C9E6;font-size:12px;font-weight:700;letter-spacing:.3px;margin-bottom:4px;}
-  .eyebrow .dot{width:28px;height:28px;border-radius:50%;background:var(--cobalt2);display:flex;align-items:center;justify-content:center;}
-  h1{color:#fff;font-size:26px;font-weight:800;margin:0 0 4px;line-height:1.2;}
-  .sub{color:#CBD9EE;font-size:13px;margin:0 0 16px;}
-  .mapcard{background:#fff;border:1px solid var(--mint2);border-radius:20px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);}
-  svg.map{width:100%;height:auto;display:block;border-radius:14px;}
-  .hint{text-align:center;color:#9CB6DE;font-size:12px;margin:10px 0 0;}
-  /* panel */
-  .panel{background:#fff;border:1px solid var(--mint2);border-radius:18px;padding:18px 18px 16px;margin-top:16px;}
-  .panel .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--cobalt);margin-bottom:8px;}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px 16px 44px;}
+
+  /* 지도 */
+  .mapbox{position:relative;width:100%;border-radius:18px;overflow:hidden;
+          box-shadow:0 10px 30px rgba(43,42,38,.14);background:var(--paper);}
+  .mapbox img{display:block;width:100%;height:auto;}
+  .hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:14px;
+       transition:background .12s ease, box-shadow .12s ease;}
+  .hot:hover,.hot:focus-visible{background:rgba(194,65,12,.12);
+       box-shadow:0 0 0 3px rgba(194,65,12,.55) inset;outline:none;}
+  .hot.active{background:rgba(194,65,12,.16);box-shadow:0 0 0 3px var(--accent) inset;}
+
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0;}
+  .hint b{color:var(--accent);}
+
+  /* 패널 */
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;
+         padding:18px 18px 16px;margin-top:16px;}
+  .panel .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
+         background:#F6E7DD;color:var(--accent);margin-bottom:8px;}
   .panel h2{margin:0 0 2px;font-size:20px;color:var(--ink);font-weight:800;}
   .panel .pdesc{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;}
-  .ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
-  .ses .range{font-size:11px;font-weight:700;color:var(--cobalt2);}
+  .ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;}
+  .ses .range{font-size:11px;font-weight:800;color:var(--accent);}
   .ses .stitle{font-size:14px;font-weight:800;color:var(--ink);margin:1px 0 10px;}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;text-decoration:none;border:1px solid var(--mint2);cursor:pointer;background:var(--mint);color:var(--cobalt);}
-  .btn.primary{background:var(--cobalt);color:#fff;border-color:var(--cobalt);}
-  .btn.soon{background:#F2F5FB;color:#9AAAC6;border-color:#E6ECF6;cursor:default;}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;
+       border-radius:10px;text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#F3EFE4;color:var(--ink);}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .btn.soon{background:#F4F1EA;color:#A9A192;border-color:#ECE7DA;cursor:default;}
   .btn svg{width:15px;height:15px;}
-  .welcome{color:var(--muted);font-size:13px;line-height:1.6;}
-  .foot{text-align:center;color:rgba(255,255,255,.5);font-size:11px;margin-top:22px;line-height:1.7;}
-  .foot b{color:rgba(255,255,255,.72);}
-  /* pins */
-  .pin{cursor:pointer;transition:transform .12s ease;}
-  .pin:hover{transform:translateY(-3px);}
-  .pin .plabel{font-size:12px;font-weight:800;fill:var(--ink);}
-  .pin.active .pinbody{stroke:#fff;stroke-width:3;}
+  .welcome{color:var(--muted);font-size:13px;line-height:1.7;}
+  .foot{text-align:center;color:#9C9484;font-size:11px;margin-top:22px;line-height:1.7;}
+  .foot b{color:#6B6456;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">
-    <span class="dot">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-    </span>
-    <span>2026 부천형 공동교육과정 「보건」</span>
+
+  <div class="mapbox" id="mapbox">
+    <img src="map.png" alt="건강보건학교 보건 수업 지도" />
+    <!-- 핫스팟은 JS가 번호 위치에 맞춰 올립니다 -->
   </div>
-  <h1>보건 건강 마을</h1>
-  <p class="sub">마을의 구역(단원)을 눌러 그 안의 차시와 학습 자료를 열어보세요. 전체 32차시.</p>
-
-  <div class="mapcard">
-    <svg class="map" viewBox="0 0 800 500" role="img" aria-label="건강 마을 지도">
-      <defs>
-        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#EEF4FD"/><stop offset="1" stop-color="#DCE6F6"/>
-        </linearGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#8FC3E8"/><stop offset="1" stop-color="#5FA8DC"/>
-        </linearGradient>
-        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0A2545" flood-opacity="0.18"/>
-        </filter>
-      </defs>
-
-      <!-- ground -->
-      <rect x="18" y="18" width="764" height="464" rx="28" fill="url(#ground)"/>
-      <!-- water pond -->
-      <path d="M70 410 q40 -40 110 -28 q60 10 70 44 q6 34 -54 42 q-80 10 -120 -18 q-26 -20 -6 -40 Z" fill="url(#water)" opacity="0.9"/>
-      <!-- parks -->
-      <circle cx="250" cy="120" r="10" fill="#5FB47E"/><circle cx="268" cy="128" r="13" fill="#4FA873"/><circle cx="235" cy="132" r="11" fill="#68BD88"/>
-      <circle cx="560" cy="400" r="11" fill="#5FB47E"/><circle cx="578" cy="408" r="14" fill="#4FA873"/>
-      <!-- roads -->
-      <path d="M120 360 C 220 300, 240 210, 320 180 S 520 240, 600 170 S 720 320, 700 390"
-            fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" opacity="0.95"/>
-      <path d="M120 360 C 220 300, 240 210, 320 180 S 520 240, 600 170 S 720 320, 700 390"
-            fill="none" stroke="#C9D7EE" stroke-width="20" stroke-linecap="round" stroke-dasharray="2 26" opacity="0.8"/>
-
-      <!-- landmark glyphs (simple) -->
-      <!-- 1 plaza/sun -->
-      <g filter="url(#soft)"><rect x="96" y="340" width="56" height="40" rx="8" fill="#fff"/><circle cx="124" cy="352" r="9" fill="#E0A81C"/></g>
-      <!-- 2 mind/pharmacy -->
-      <g filter="url(#soft)"><rect x="286" y="150" width="56" height="44" rx="8" fill="#fff"/><path d="M314 160a9 9 0 019 9c0 6-9 11-9 11s-9-5-9-11a9 9 0 019-9z" fill="#2563B0"/></g>
-      <!-- 3 sexual-health center / shield -->
-      <g filter="url(#soft)"><rect x="442" y="300" width="56" height="44" rx="8" fill="#fff"/><path d="M470 308l12 4v8c0 8-6 13-12 15-6-2-12-7-12-15v-8z" fill="#1351AA"/></g>
-      <!-- 4 hospital / emergency -->
-      <g filter="url(#soft)"><rect x="592" y="130" width="60" height="46" rx="8" fill="#fff"/><rect x="617" y="140" width="10" height="26" fill="#DC2626"/><rect x="609" y="148" width="26" height="10" fill="#DC2626"/></g>
-      <!-- 5 climate/culture -->
-      <g filter="url(#soft)"><rect x="672" y="356" width="56" height="42" rx="8" fill="#fff"/><path d="M700 364c8 0 12 6 12 12s-6 11-12 11-12-5-12-11 4-12 12-12z" fill="#4FA873"/></g>
-
-      <g id="pins"></g>
-    </svg>
-    <p class="hint">● 핀을 눌러 단원을 열어보세요</p>
-  </div>
+  <p class="hint">● 지도의 <b>번호 ①~⑤</b>를 눌러 단원을 열어보세요</p>
 
   <div class="panel" id="panel">
-    <p class="welcome">왼쪽 위부터 <b>건강증진 광장 → 마음·약물 거리 → 성건강 센터 → 응급·병원 구역 → 건강문화 마을</b>, 다섯 구역이 단원이에요. 지금은 <b>응급·병원 구역</b>의 21~23차시 CPR·AED 트레이너가 연결되어 있어요. 핀을 눌러보세요.</p>
+    <p class="welcome">지도 위 다섯 구역이 단원이에요. 지금은 <b>④ 건강안전과 응급처치</b> 안의 21~23차시 CPR·AED 트레이너가 연결되어 있어요. 번호를 눌러보세요.</p>
   </div>
 
   <p class="foot">
-    부천형 공동교육과정 「보건」 · 건강 마을 지도 허브<br/>
+    2026 공동교육과정 「보건」 · 수업 지도 허브<br/>
     <b>이 지도</b>는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 <b>제출</b>은 구글 클래스룸에서 받아요.
   </p>
 </div>
 
 <script>
-// 단원(구역) 데이터 — 핀 좌표(tip)는 랜드마크 기준
+// 핫스팟 좌표(%) — 그림에 인쇄된 번호/라벨 위치에 맞춤 {left,top,w,h}
 const DISTRICTS = [
   {
-    id:1, n:1, x:124, y:340, name:"건강증진 광장",
+    id:1, box:{left:7.0, top:19.5, w:21, h:10}, name:"건강증진과 질병예방",
     tag:"1단원", desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 구역이에요.",
     sessions:[
       {range:"1~2차시", title:"건강증진과 건강결정요인"},
@@ -126,7 +83,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:2, n:2, x:314, y:150, name:"마음·약물 거리",
+    id:2, box:{left:76.5, top:50.5, w:21.5, h:9}, name:"정서와 정신건강",
     tag:"2단원", desc:"의약품과 중독, 정서·정신건강을 배우는 구역이에요.",
     sessions:[
       {range:"5~6차시", title:"의약품·중독 (NIE)"},
@@ -134,7 +91,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:3, n:3, x:470, y:300, name:"성건강 센터",
+    id:3, box:{left:77.0, top:18.5, w:20, h:9}, name:"성과 건강",
     tag:"3단원", desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 구역이에요.",
     sessions:[
       {range:"10~13차시", title:"성역할·신체상 / 성적 자기결정권"},
@@ -142,7 +99,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:4, n:4, x:622, y:130, name:"응급·병원 구역", highlight:true,
+    id:4, box:{left:5.0, top:45.0, w:21, h:10}, name:"건강안전과 응급처치", highlight:true,
     tag:"4단원", desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 구역이에요.",
     sessions:[
       {range:"17~20차시", title:"급·만성 질병 / 감염병·면역·직업병"},
@@ -151,7 +108,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:5, n:5, x:700, y:356, name:"건강문화 마을",
+    id:5, box:{left:7.0, top:72.0, w:21, h:10}, name:"건강자원과 건강문화",
     tag:"5단원", desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 구역이에요.",
     sessions:[
       {range:"27~29차시", title:"건강자원과 건강문화"},
@@ -160,30 +117,17 @@ const DISTRICTS = [
   },
 ];
 
-const NS="http://www.w3.org/2000/svg";
-const pinsG=document.getElementById("pins");
-
-function makePin(d){
-  const g=document.createElementNS(NS,"g");
-  g.setAttribute("class","pin");
-  g.setAttribute("transform",`translate(${d.x},${d.y})`);
-  g.setAttribute("tabindex","0");
-  g.setAttribute("role","button");
-  g.setAttribute("aria-label",d.name);
-  const color = d.highlight ? "#DC2626" : "#1351AA";
-  g.innerHTML = `
-    <ellipse cx="0" cy="2" rx="12" ry="4" fill="#0A2545" opacity="0.18"/>
-    <path class="pinbody" d="M0,0 C-11,-14 -16,-22 -16,-30 a16,16 0 1,1 32,0 C16,-22 11,-14 0,0 Z" fill="${color}"/>
-    <circle cx="0" cy="-30" r="9" fill="#fff"/>
-    <text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">${d.n}</text>
-    <text class="plabel" x="0" y="20" text-anchor="middle">${d.name}</text>
-  `;
-  const open=()=>select(d.id);
-  g.addEventListener("click",open);
-  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
-  return g;
-}
-DISTRICTS.forEach(d=>pinsG.appendChild(makePin(d)));
+const mapbox=document.getElementById("mapbox");
+DISTRICTS.forEach(d=>{
+  const b=document.createElement("button");
+  b.className="hot";
+  b.style.left=d.box.left+"%"; b.style.top=d.box.top+"%";
+  b.style.width=d.box.w+"%"; b.style.height=d.box.h+"%";
+  b.setAttribute("aria-label", d.name);
+  b.dataset.id=d.id;
+  b.addEventListener("click",()=>select(d.id));
+  mapbox.appendChild(b);
+});
 
 const panel=document.getElementById("panel");
 const ICONS={
@@ -194,10 +138,8 @@ const ICONS={
 };
 
 function select(id){
-  document.querySelectorAll(".pin").forEach(p=>p.classList.remove("active"));
-  const idx=DISTRICTS.findIndex(x=>x.id===id);
-  document.querySelectorAll(".pin")[idx].classList.add("active");
-  const d=DISTRICTS[idx];
+  document.querySelectorAll(".hot").forEach(p=>p.classList.toggle("active", p.dataset.id==String(id)));
+  const d=DISTRICTS.find(x=>x.id===id);
   let html=`<span class="ptag">${d.tag}</span><h2>${d.name}</h2><p class="pdesc">${d.desc}</p>`;
   d.sessions.forEach(s=>{
     const live = s.live && s.tool;
