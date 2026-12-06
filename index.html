@@ -3,554 +3,222 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>가슴압박 트레이너 · AED 찾기 | 보건 21~23차시</title>
-<meta name="description" content="부천형 공동교육과정 보건 21~23차시 CPR·AED 실습용 인터랙티브 트레이너" />
-<script src="https://cdn.tailwindcss.com"></script>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@18.3.1",
-    "react-dom": "https://esm.sh/react-dom@18.3.1",
-    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
-    "lucide-react": "https://esm.sh/lucide-react@0.456.0?deps=react@18.3.1"
-  }
-}
-</script>
-<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+<title>보건 건강 마을 · 2026 부천형 공동교육과정</title>
+<meta name="description" content="2026 부천형 공동교육과정 보건 32차시 건강 마을 지도 허브" />
 <style>
-  html, body { margin: 0; -webkit-text-size-adjust: 100%; }
-  #loading { font-family: 'Malgun Gothic','맑은 고딕',sans-serif; }
-
+  :root{
+    --navy:#0A2545; --navy2:#0E2E5C; --cobalt:#1351AA; --cobalt2:#2563B0;
+    --sky:#3B82C4; --ink:#0C1A2E; --muted:#566688; --mint:#E8EFFB; --mint2:#CFDCF2;
+    --red:#DC2626; --line:#CFDCF2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%, var(--cobalt) 0%, var(--navy) 60%);
+    min-height:100vh; color:var(--ink);
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px;}
+  .eyebrow{display:flex;align-items:center;gap:8px;color:#B7C9E6;font-size:12px;font-weight:700;letter-spacing:.3px;margin-bottom:4px;}
+  .eyebrow .dot{width:28px;height:28px;border-radius:50%;background:var(--cobalt2);display:flex;align-items:center;justify-content:center;}
+  h1{color:#fff;font-size:26px;font-weight:800;margin:0 0 4px;line-height:1.2;}
+  .sub{color:#CBD9EE;font-size:13px;margin:0 0 16px;}
+  .mapcard{background:#fff;border:1px solid var(--mint2);border-radius:20px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);}
+  svg.map{width:100%;height:auto;display:block;border-radius:14px;}
+  .hint{text-align:center;color:#9CB6DE;font-size:12px;margin:10px 0 0;}
+  /* panel */
+  .panel{background:#fff;border:1px solid var(--mint2);border-radius:18px;padding:18px 18px 16px;margin-top:16px;}
+  .panel .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--cobalt);margin-bottom:8px;}
+  .panel h2{margin:0 0 2px;font-size:20px;color:var(--ink);font-weight:800;}
+  .panel .pdesc{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;}
+  .ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+  .ses .range{font-size:11px;font-weight:700;color:var(--cobalt2);}
+  .ses .stitle{font-size:14px;font-weight:800;color:var(--ink);margin:1px 0 10px;}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;text-decoration:none;border:1px solid var(--mint2);cursor:pointer;background:var(--mint);color:var(--cobalt);}
+  .btn.primary{background:var(--cobalt);color:#fff;border-color:var(--cobalt);}
+  .btn.soon{background:#F2F5FB;color:#9AAAC6;border-color:#E6ECF6;cursor:default;}
+  .btn svg{width:15px;height:15px;}
+  .welcome{color:var(--muted);font-size:13px;line-height:1.6;}
+  .foot{text-align:center;color:rgba(255,255,255,.5);font-size:11px;margin-top:22px;line-height:1.7;}
+  .foot b{color:rgba(255,255,255,.72);}
+  /* pins */
+  .pin{cursor:pointer;transition:transform .12s ease;}
+  .pin:hover{transform:translateY(-3px);}
+  .pin .plabel{font-size:12px;font-weight:800;fill:var(--ink);}
+  .pin.active .pinbody{stroke:#fff;stroke-width:3;}
 </style>
 </head>
 <body>
-<div id="root"><div id="loading" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0A2545;color:#B7C9E6;font-weight:700;">불러오는 중…</div></div>
+<div class="wrap">
+  <div class="eyebrow">
+    <span class="dot">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+    </span>
+    <span>2026 부천형 공동교육과정 「보건」</span>
+  </div>
+  <h1>보건 건강 마을</h1>
+  <p class="sub">마을의 구역(단원)을 눌러 그 안의 차시와 학습 자료를 열어보세요. 전체 32차시.</p>
 
-<script type="text/babel" data-type="module" data-presets="react">
-import React, { useState, useRef, useEffect, useCallback } from "react";
-import { createRoot } from "react-dom/client";
-import {
-  HeartPulse, Play, Pause, RotateCcw, Volume2, VolumeX, Hand,
-  Wind, Ruler, Gauge, Music2, CheckCircle2,
-  Zap, Smartphone, Monitor, Phone, MapPin, ListChecks, ArrowRight, AlertCircle,
-} from "lucide-react";
+  <div class="mapcard">
+    <svg class="map" viewBox="0 0 800 500" role="img" aria-label="건강 마을 지도">
+      <defs>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#EEF4FD"/><stop offset="1" stop-color="#DCE6F6"/>
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8FC3E8"/><stop offset="1" stop-color="#5FA8DC"/>
+        </linearGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0A2545" flood-opacity="0.18"/>
+        </filter>
+      </defs>
 
-const C = {
-  forest: "#0A2545",
-  brand: "#1351AA",
-  brand2: "#2563B0",
-  teal: "#3B82C4",
-  mint: "#E8EFFB",
-  mint2: "#CFDCF2",
-  ink: "#0C1A2E",
-  muted: "#566688",
-  red: "#DC2626",
-  red2: "#B4322A",
-  amber: "#B45309",
-  gold: "#E0A81C",
+      <!-- ground -->
+      <rect x="18" y="18" width="764" height="464" rx="28" fill="url(#ground)"/>
+      <!-- water pond -->
+      <path d="M70 410 q40 -40 110 -28 q60 10 70 44 q6 34 -54 42 q-80 10 -120 -18 q-26 -20 -6 -40 Z" fill="url(#water)" opacity="0.9"/>
+      <!-- parks -->
+      <circle cx="250" cy="120" r="10" fill="#5FB47E"/><circle cx="268" cy="128" r="13" fill="#4FA873"/><circle cx="235" cy="132" r="11" fill="#68BD88"/>
+      <circle cx="560" cy="400" r="11" fill="#5FB47E"/><circle cx="578" cy="408" r="14" fill="#4FA873"/>
+      <!-- roads -->
+      <path d="M120 360 C 220 300, 240 210, 320 180 S 520 240, 600 170 S 720 320, 700 390"
+            fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" opacity="0.95"/>
+      <path d="M120 360 C 220 300, 240 210, 320 180 S 520 240, 600 170 S 720 320, 700 390"
+            fill="none" stroke="#C9D7EE" stroke-width="20" stroke-linecap="round" stroke-dasharray="2 26" opacity="0.8"/>
+
+      <!-- landmark glyphs (simple) -->
+      <!-- 1 plaza/sun -->
+      <g filter="url(#soft)"><rect x="96" y="340" width="56" height="40" rx="8" fill="#fff"/><circle cx="124" cy="352" r="9" fill="#E0A81C"/></g>
+      <!-- 2 mind/pharmacy -->
+      <g filter="url(#soft)"><rect x="286" y="150" width="56" height="44" rx="8" fill="#fff"/><path d="M314 160a9 9 0 019 9c0 6-9 11-9 11s-9-5-9-11a9 9 0 019-9z" fill="#2563B0"/></g>
+      <!-- 3 sexual-health center / shield -->
+      <g filter="url(#soft)"><rect x="442" y="300" width="56" height="44" rx="8" fill="#fff"/><path d="M470 308l12 4v8c0 8-6 13-12 15-6-2-12-7-12-15v-8z" fill="#1351AA"/></g>
+      <!-- 4 hospital / emergency -->
+      <g filter="url(#soft)"><rect x="592" y="130" width="60" height="46" rx="8" fill="#fff"/><rect x="617" y="140" width="10" height="26" fill="#DC2626"/><rect x="609" y="148" width="26" height="10" fill="#DC2626"/></g>
+      <!-- 5 climate/culture -->
+      <g filter="url(#soft)"><rect x="672" y="356" width="56" height="42" rx="8" fill="#fff"/><path d="M700 364c8 0 12 6 12 12s-6 11-12 11-12-5-12-11 4-12 12-12z" fill="#4FA873"/></g>
+
+      <g id="pins"></g>
+    </svg>
+    <p class="hint">● 핀을 눌러 단원을 열어보세요</p>
+  </div>
+
+  <div class="panel" id="panel">
+    <p class="welcome">왼쪽 위부터 <b>건강증진 광장 → 마음·약물 거리 → 성건강 센터 → 응급·병원 구역 → 건강문화 마을</b>, 다섯 구역이 단원이에요. 지금은 <b>응급·병원 구역</b>의 21~23차시 CPR·AED 트레이너가 연결되어 있어요. 핀을 눌러보세요.</p>
+  </div>
+
+  <p class="foot">
+    부천형 공동교육과정 「보건」 · 건강 마을 지도 허브<br/>
+    <b>이 지도</b>는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 <b>제출</b>은 구글 클래스룸에서 받아요.
+  </p>
+</div>
+
+<script>
+// 단원(구역) 데이터 — 핀 좌표(tip)는 랜드마크 기준
+const DISTRICTS = [
+  {
+    id:1, n:1, x:124, y:340, name:"건강증진 광장",
+    tag:"1단원", desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 구역이에요.",
+    sessions:[
+      {range:"1~2차시", title:"건강증진과 건강결정요인"},
+      {range:"3~4차시", title:"건강증진과 질병예방"},
+    ]
+  },
+  {
+    id:2, n:2, x:314, y:150, name:"마음·약물 거리",
+    tag:"2단원", desc:"의약품과 중독, 정서·정신건강을 배우는 구역이에요.",
+    sessions:[
+      {range:"5~6차시", title:"의약품·중독 (NIE)"},
+      {range:"7~9차시", title:"정서·정신건강"},
+    ]
+  },
+  {
+    id:3, n:3, x:470, y:300, name:"성건강 센터",
+    tag:"3단원", desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 구역이에요.",
+    sessions:[
+      {range:"10~13차시", title:"성역할·신체상 / 성적 자기결정권"},
+      {range:"14~16차시", title:"성매개감염병·디지털 성폭력"},
+    ]
+  },
+  {
+    id:4, n:4, x:622, y:130, name:"응급·병원 구역", highlight:true,
+    tag:"4단원", desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 구역이에요.",
+    sessions:[
+      {range:"17~20차시", title:"급·만성 질병 / 감염병·면역·직업병"},
+      {range:"21~23차시", title:"CPR·AED 실습", tool:"cpr.html", live:true},
+      {range:"24~26차시", title:"응급처치 / AED 심화"},
+    ]
+  },
+  {
+    id:5, n:5, x:700, y:356, name:"건강문화 마을",
+    tag:"5단원", desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 구역이에요.",
+    sessions:[
+      {range:"27~29차시", title:"건강자원과 건강문화"},
+      {range:"30~32차시", title:"기후와 건강 / 미디어 분석 방탈출 / 종합"},
+    ]
+  },
+];
+
+const NS="http://www.w3.org/2000/svg";
+const pinsG=document.getElementById("pins");
+
+function makePin(d){
+  const g=document.createElementNS(NS,"g");
+  g.setAttribute("class","pin");
+  g.setAttribute("transform",`translate(${d.x},${d.y})`);
+  g.setAttribute("tabindex","0");
+  g.setAttribute("role","button");
+  g.setAttribute("aria-label",d.name);
+  const color = d.highlight ? "#DC2626" : "#1351AA";
+  g.innerHTML = `
+    <ellipse cx="0" cy="2" rx="12" ry="4" fill="#0A2545" opacity="0.18"/>
+    <path class="pinbody" d="M0,0 C-11,-14 -16,-22 -16,-30 a16,16 0 1,1 32,0 C16,-22 11,-14 0,0 Z" fill="${color}"/>
+    <circle cx="0" cy="-30" r="9" fill="#fff"/>
+    <text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">${d.n}</text>
+    <text class="plabel" x="0" y="20" text-anchor="middle">${d.name}</text>
+  `;
+  const open=()=>select(d.id);
+  g.addEventListener("click",open);
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  return g;
+}
+DISTRICTS.forEach(d=>pinsG.appendChild(makePin(d)));
+
+const panel=document.getElementById("panel");
+const ICONS={
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
 };
 
-const BPMS = [100, 110, 120];
-const TARGET_MIN = 100;
-const TARGET_MAX = 120;
-
-function Trainer() {
-  const [mode, setMode] = useState("pacer"); // 'pacer' | 'practice'
-  const [running, setRunning] = useState(false);
-  const [bpm, setBpm] = useState(110);
-  const [sound, setSound] = useState(true);
-  const [pressed, setPressed] = useState(false);
-  const [comp, setComp] = useState(0);
-  const [cycles, setCycles] = useState(0);
-  const [breath, setBreath] = useState(false);
-
-  // practice
-  const [tapCount, setTapCount] = useState(0);
-  const [tapBpm, setTapBpm] = useState(null);
-
-  const audioRef = useRef(null);
-  const tapTimesRef = useRef([]);
-  const pressTimer = useRef(null);
-  const soundRef = useRef(sound);
-  useEffect(() => { soundRef.current = sound; }, [sound]);
-
-  const ensureAudio = useCallback(() => {
-    if (!audioRef.current) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioRef.current = new AC();
-    }
-    if (audioRef.current && audioRef.current.state === "suspended") audioRef.current.resume();
-  }, []);
-
-  const click = useCallback((accent = false) => {
-    if (!soundRef.current) return;
-    const ctx = audioRef.current; if (!ctx) return;
-    const o = ctx.createOscillator(); const g = ctx.createGain();
-    o.type = "square";
-    o.frequency.value = accent ? 1300 : 950;
-    o.connect(g); g.connect(ctx.destination);
-    const t = ctx.currentTime;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.35, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-    o.start(t); o.stop(t + 0.07);
-  }, []);
-
-  const flashPress = useCallback((holdMs) => {
-    setPressed(true);
-    if (pressTimer.current) clearTimeout(pressTimer.current);
-    pressTimer.current = setTimeout(() => setPressed(false), holdMs);
-  }, []);
-
-  // Pacer loop
-  useEffect(() => {
-    if (mode !== "pacer" || !running || breath) return;
-    const beatMs = 60000 / bpm;
-    const id = setInterval(() => {
-      click();
-      flashPress(beatMs * 0.42);
-      setComp((c) => {
-        const n = c + 1;
-        if (n % 30 === 0) { setBreath(true); setCycles((cy) => cy + 1); }
-        return n;
-      });
-    }, beatMs);
-    return () => clearInterval(id);
-  }, [mode, running, bpm, breath, click, flashPress]);
-
-  // Practice: spacebar
-  useEffect(() => {
-    if (mode !== "practice") return;
-    const onKey = (e) => {
-      if (e.code === "Space" || e.key === " ") { e.preventDefault(); doTap(); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mode]);
-
-  const doTap = useCallback(() => {
-    ensureAudio();
-    click();
-    flashPress(180);
-    setTapCount((c) => c + 1);
-    const now = performance.now();
-    const times = tapTimesRef.current;
-    times.push(now);
-    if (times.length > 6) times.shift();
-    if (times.length >= 2) {
-      const iv = [];
-      for (let i = 1; i < times.length; i++) iv.push(times[i] - times[i - 1]);
-      const avg = iv.reduce((a, b) => a + b, 0) / iv.length;
-      setTapBpm(Math.round(60000 / avg));
-    }
-  }, [ensureAudio, click, flashPress]);
-
-  const startPacer = () => { ensureAudio(); setRunning(true); };
-  const stopPacer = () => setRunning(false);
-
-  const resetAll = () => {
-    setRunning(false); setComp(0); setCycles(0); setBreath(false);
-    setTapCount(0); setTapBpm(null); tapTimesRef.current = [];
-  };
-
-  const switchMode = (m) => { if (m === mode) return; resetAll(); setMode(m); };
-
-  const zone =
-    tapBpm == null ? null
-    : tapBpm < TARGET_MIN ? { label: "조금 더 빠르게", color: C.amber }
-    : tapBpm > TARGET_MAX ? { label: "조금 천천히", color: C.amber }
-    : { label: "완벽한 속도예요!", color: C.brand2 };
-
-  return (
-    <>
-      {/* Header */}
-      <div className="flex items-center gap-2 mb-1" style={{ color: "#B7C9E6" }}>
-        <div className="rounded-full flex items-center justify-center" style={{ width: 30, height: 30, background: C.red }}>
-          <HeartPulse size={17} color="#fff" />
+function select(id){
+  document.querySelectorAll(".pin").forEach(p=>p.classList.remove("active"));
+  const idx=DISTRICTS.findIndex(x=>x.id===id);
+  document.querySelectorAll(".pin")[idx].classList.add("active");
+  const d=DISTRICTS[idx];
+  let html=`<span class="ptag">${d.tag}</span><h2>${d.name}</h2><p class="pdesc">${d.desc}</p>`;
+  d.sessions.forEach(s=>{
+    const live = s.live && s.tool;
+    const toolBtn = live
+      ? `<a class="btn primary" href="${s.tool}">${ICONS.tool} 웹도구 열기</a>`
+      : `<span class="btn soon">${ICONS.tool} 웹도구 준비 중</span>`;
+    html += `
+      <div class="ses">
+        <div class="range">${s.range}</div>
+        <div class="stitle">${s.title}</div>
+        <div class="btns">
+          ${toolBtn}
+          <span class="btn soon">${ICONS.book} 워크북 받기</span>
+          <span class="btn soon">${ICONS.share} 패들렛</span>
+          <span class="btn soon">${ICONS.send} 클래스룸 제출</span>
         </div>
-        <span className="text-xs font-bold tracking-wide">응급처치 · 21~23차시</span>
-      </div>
-      <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-1">가슴압박 리듬·깊이 트레이너</h1>
-      <p className="text-sm mb-4" style={{ color: "#CBD9EE" }}>
-        분당 <b>100~120회</b>, 깊이 <b>약 5cm</b>. 소리와 화면에 맞춰 손을 움직여 보세요.
-      </p>
-
-      {/* Mode tabs */}
-      <div className="flex gap-2 mb-4">
-        {[["pacer", "페이서 (따라 하기)", Music2], ["practice", "연습 (직접 누르기)", Hand]].map(([m, label, Icon]) => (
-          <button key={m} onClick={() => switchMode(m)}
-            className="flex-1 rounded-xl py-2.5 text-sm font-bold flex items-center justify-center gap-2 transition"
-            style={{
-              background: mode === m ? "#fff" : "rgba(255,255,255,0.08)",
-              color: mode === m ? C.brand : "#CBD9EE",
-              border: `1px solid ${mode === m ? "#fff" : "rgba(255,255,255,0.16)"}`,
-            }}>
-            <Icon size={16} /> {label}
-          </button>
-        ))}
-      </div>
-
-      {/* Main card */}
-      <div className="rounded-2xl p-5 sm:p-6" style={{ background: "#fff", border: `1px solid ${C.mint2}` }}>
-        <div className="flex flex-col sm:flex-row gap-6 items-center">
-
-          {/* Depth gauge + chest visual */}
-          <div className="flex items-stretch gap-3 shrink-0">
-            {/* Ruler */}
-            <div className="relative flex flex-col justify-between py-1" style={{ height: 220 }}>
-              {[0, 1, 2, 3, 4, 5, 6].map((cm) => (
-                <div key={cm} className="flex items-center gap-1" style={{ height: 0 }}>
-                  <span className="text-[10px] tabular-nums" style={{ color: cm >= 5 ? C.brand2 : C.muted, width: 22, textAlign: "right", fontWeight: cm === 5 ? 800 : 500 }}>{cm}cm</span>
-                  <span style={{ width: 8, height: 2, background: cm >= 5 ? C.brand2 : C.mint2 }} />
-                </div>
-              ))}
-              {/* target band 5-6cm */}
-              <div className="absolute rounded" style={{ left: 30, right: -6, top: `${(5 / 6) * 100}%`, height: `${(1 / 6) * 100}%`, background: "rgba(28,107,60,0.12)", border: `1px dashed ${C.brand2}` }} />
-            </div>
-
-            {/* Balloon manikin */}
-            <div className="relative flex items-end justify-center" style={{ width: 130, height: 220 }}>
-              <div className="absolute bottom-0 rounded-b-lg" style={{ width: 130, height: 8, background: C.mint2 }} />
-              <div style={{
-                width: 108,
-                height: pressed ? 96 : 168,
-                background: `radial-gradient(circle at 40% 30%, #F87171, ${C.red})`,
-                borderRadius: "50% 50% 46% 46% / 60% 60% 40% 40%",
-                transition: `height ${Math.max(90, (60000 / bpm) * 0.38)}ms cubic-bezier(.4,0,.5,1)`,
-                boxShadow: "inset -6px -8px 18px rgba(0,0,0,0.18)",
-                marginBottom: 8,
-              }} />
-              {/* hands */}
-              <div className="absolute left-1/2" style={{
-                transform: `translateX(-50%) translateY(${pressed ? 70 : 6}px)`,
-                transition: `transform ${Math.max(90, (60000 / bpm) * 0.38)}ms cubic-bezier(.4,0,.5,1)`,
-                top: 0,
-              }}>
-                <Hand size={30} color={C.ink} fill="#FDE8D7" />
-              </div>
-            </div>
-          </div>
-
-          {/* Right panel */}
-          <div className="flex-1 w-full">
-            {mode === "pacer" && (
-              <>
-                <div className="flex items-center gap-2 mb-2 text-xs font-semibold" style={{ color: C.muted }}>
-                  <Gauge size={14} /> 압박 속도
-                </div>
-                <div className="flex gap-2 mb-4">
-                  {BPMS.map((b) => (
-                    <button key={b} onClick={() => setBpm(b)}
-                      className="flex-1 rounded-lg py-2 text-sm font-extrabold transition"
-                      style={{
-                        background: bpm === b ? C.brand : C.mint,
-                        color: bpm === b ? "#fff" : C.brand,
-                      }}>
-                      {b}<span className="text-[10px] font-semibold"> BPM</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="rounded-lg p-2.5 mb-4 flex items-center gap-2 text-xs" style={{ background: C.mint, color: C.brand2 }}>
-                  <Music2 size={14} /> 110 BPM은 동요 「아기상어」와 비슷한 빠르기예요.
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  <Stat label="총 압박" value={comp} color={C.red} />
-                  <Stat label="주기 (30:2)" value={cycles} color={C.brand2} />
-                </div>
-
-                <div className="flex gap-2">
-                  {!running
-                    ? <BigBtn onClick={startPacer} bg={C.brand} icon={Play}>시작</BigBtn>
-                    : <BigBtn onClick={stopPacer} bg={C.amber} icon={Pause}>멈춤</BigBtn>}
-                  <IconBtn onClick={() => setSound((s) => !s)} icon={sound ? Volume2 : VolumeX} />
-                  <IconBtn onClick={resetAll} icon={RotateCcw} />
-                </div>
-              </>
-            )}
-
-            {mode === "practice" && (
-              <>
-                <div className="text-center mb-3">
-                  <div className="text-xs font-semibold mb-1" style={{ color: C.muted }}>내 압박 속도</div>
-                  <div className="text-5xl font-extrabold tabular-nums" style={{ color: zone ? zone.color : C.muted }}>
-                    {tapBpm ?? "--"}<span className="text-lg font-bold"> BPM</span>
-                  </div>
-                  <div className="text-sm font-bold mt-1" style={{ color: zone ? zone.color : C.muted, minHeight: 20 }}>
-                    {zone ? zone.label : "아래 버튼을 리듬에 맞춰 눌러보세요"}
-                  </div>
-                </div>
-
-                {/* rate zone bar */}
-                <div className="relative h-3 rounded-full mb-4" style={{ background: C.mint }}>
-                  <div className="absolute h-full rounded-full" style={{ left: `${((TARGET_MIN - 60) / 100) * 100}%`, width: `${((TARGET_MAX - TARGET_MIN) / 100) * 100}%`, background: "rgba(28,107,60,0.25)", border: `1px solid ${C.brand2}` }} />
-                  {tapBpm != null && (
-                    <div className="absolute top-1/2 rounded-full" style={{
-                      left: `${Math.max(0, Math.min(100, ((tapBpm - 60) / 100) * 100))}%`,
-                      width: 14, height: 14, marginLeft: -7,
-                      transform: "translateY(-50%)",
-                      background: zone ? zone.color : C.muted,
-                      border: "2px solid #fff", boxShadow: "0 1px 4px rgba(0,0,0,.25)",
-                    }} />
-                  )}
-                </div>
-
-                <button onClick={doTap}
-                  className="w-full rounded-2xl py-6 font-extrabold text-lg flex items-center justify-center gap-2 transition active:scale-95"
-                  style={{ background: pressed ? C.red2 : C.red, color: "#fff", boxShadow: "0 6px 0 rgba(0,0,0,0.15)" }}>
-                  <Hand size={22} /> 누르기
-                </button>
-                <div className="flex items-center justify-between mt-3">
-                  <span className="text-xs" style={{ color: C.muted }}>키보드 <b>스페이스바</b>로도 누를 수 있어요 · 누른 횟수 <b>{tapCount}</b></span>
-                  <IconBtn onClick={resetAll} icon={RotateCcw} />
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Breath overlay */}
-      {breath && mode === "pacer" && (
-        <div className="rounded-2xl p-5 mt-4 flex flex-col sm:flex-row items-center gap-4 justify-between"
-             style={{ background: "#EAF1FA", border: "1px solid #C9DCF2" }}>
-          <div className="flex items-center gap-3">
-            <div className="rounded-full flex items-center justify-center" style={{ width: 44, height: 44, background: "#3E7CB1" }}>
-              <Wind size={22} color="#fff" />
-            </div>
-            <div>
-              <div className="font-extrabold" style={{ color: "#1E3A5F" }}>가슴압박 30회 완료! 인공호흡 2회</div>
-              <div className="text-xs" style={{ color: "#3E5A7A" }}>기도 확보 → 코를 막고 숨을 2번 불어넣은 뒤, 압박을 이어가세요.</div>
-            </div>
-          </div>
-          <button onClick={() => setBreath(false)}
-            className="w-full sm:w-auto rounded-xl px-5 py-3 font-extrabold flex items-center justify-center gap-2"
-            style={{ background: "#3E7CB1", color: "#fff" }}>
-            <CheckCircle2 size={18} /> 가슴압박 재개
-          </button>
-        </div>
-      )}
-
-      {/* Depth note */}
-      <div className="rounded-2xl p-4 mt-4 flex gap-3" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)" }}>
-        <Ruler size={18} color={C.teal} className="shrink-0 mt-0.5" />
-        <p className="text-xs" style={{ color: "#CBD9EE" }}>
-          화면의 눈금은 <b>목표 깊이(5cm)를 눈으로 익히는 안내</b>예요. 실제 압박 깊이는 수업에서 만든 <b>DIY 5cm 깊이 게이지</b>와 풍선 마네킹으로 함께 확인하면 리듬·깊이 두 채널을 모두 잡을 수 있어요.
-        </p>
-      </div>
-    </>
-  );
+      </div>`;
+  });
+  panel.innerHTML=html;
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-
-function Stat({ label, value, color }) {
-  return (
-    <div className="rounded-xl p-3 text-center" style={{ background: C.mint }}>
-      <div className="text-xs font-semibold" style={{ color: C.muted }}>{label}</div>
-      <div className="text-3xl font-extrabold tabular-nums" style={{ color }}>{value}</div>
-    </div>
-  );
-}
-
-function BigBtn({ onClick, bg, icon: Icon, children }) {
-  return (
-    <button onClick={onClick} className="flex-1 rounded-xl py-3 font-extrabold flex items-center justify-center gap-2 text-white transition" style={{ background: bg }}>
-      <Icon size={18} /> {children}
-    </button>
-  );
-}
-
-function IconBtn({ onClick, icon: Icon }) {
-  return (
-    <button onClick={onClick} className="rounded-xl px-3.5 flex items-center justify-center transition" style={{ background: C.mint, color: C.brand }}>
-      <Icon size={18} />
-    </button>
-  );
-}
-
-/* ---------------- AED 찾기 · 사용 ---------------- */
-
-const FIND_CARDS = [
-  {
-    icon: Smartphone,
-    tag: "스마트폰",
-    title: "응급의료정보제공 앱 (E-Gen)",
-    desc: "중앙응급의료센터·보건복지부 공식 앱(안드로이드·iOS). 내 주변 AED 위치와 응급실, 상황별 응급처치 요령까지 알려줘요.",
-  },
-  {
-    icon: Monitor,
-    tag: "웹",
-    title: "응급의료포털 E-Gen 누리집",
-    desc: "주소를 입력하면 인근 AED 위치가 지도에 표시돼요. 상세보기를 누르면 사용 가능한 시간까지 확인할 수 있어요.",
-  },
-  {
-    icon: Phone,
-    tag: "전화",
-    title: "119에 물어보기",
-    desc: "신고하면 가장 가까운 AED 위치를 안내받고, 전화로 심폐소생술 응급처치 지도까지 받을 수 있어요.",
-  },
-];
-
-const AED_STEPS = [
-  { n: 1, title: "전원 켜기", desc: "AED가 도착하면 지체 없이 전원 버튼을 눌러요." },
-  { n: 2, title: "패드 부착", desc: "오른쪽 빗장뼈 아래, 왼쪽 젖꼭지 아래 옆구리에 패드 두 장을 붙여요." },
-  { n: 3, title: "심장 리듬 분석", desc: "“분석 중” 안내가 나오면 모두 환자에게서 손을 떼요." },
-  { n: 4, title: "제세동 시행", desc: "버튼을 누른 뒤, 즉시 가슴압박을 다시 시작해요." },
-];
-const SHUFFLED = [AED_STEPS[1], AED_STEPS[3], AED_STEPS[0], AED_STEPS[2]]; // 2,4,1,3
-
-function AedFinder() {
-  const [progress, setProgress] = useState(0); // 몇 단계까지 맞췄는지
-  const [wrong, setWrong] = useState(null);     // 방금 틀린 n
-
-  const onPick = (step) => {
-    if (step.n === AED_STEPS[progress].n) {
-      setWrong(null);
-      setProgress((p) => p + 1);
-    } else {
-      setWrong(step.n);
-      setTimeout(() => setWrong((w) => (w === step.n ? null : w)), 450);
-    }
-  };
-  const resetOrder = () => { setProgress(0); setWrong(null); };
-  const done = progress >= 4;
-
-  return (
-    <>
-      {/* Intro */}
-      <div className="flex items-center gap-2 mb-1" style={{ color: "#B7C9E6" }}>
-        <div className="rounded-full flex items-center justify-center" style={{ width: 30, height: 30, background: "#2563B0" }}>
-          <Zap size={17} color="#fff" />
-        </div>
-        <span className="text-xs font-bold tracking-wide">AED · 자동심장충격기</span>
-      </div>
-      <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-1">AED, 어디서 찾고 어떻게 쓸까</h2>
-      <p className="text-sm mb-4" style={{ color: "#CBD9EE" }}>
-        AED는 심정지 환자의 심장에 전기 충격을 주어 리듬을 되돌리는 장비예요. <b>가슴압박과 함께 쓰면 생존율이 크게 올라가요.</b>
-      </p>
-
-      {/* 찾는 3가지 방법 */}
-      <div className="grid sm:grid-cols-3 gap-3 mb-4">
-        {FIND_CARDS.map((c) => (
-          <div key={c.title} className="rounded-2xl p-4 flex flex-col" style={{ background: "#fff", border: `1px solid ${C.mint2}` }}>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="rounded-lg flex items-center justify-center" style={{ width: 34, height: 34, background: C.mint }}>
-                <c.icon size={18} color={C.brand} />
-              </div>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ background: C.mint, color: C.brand2 }}>{c.tag}</span>
-            </div>
-            <div className="font-extrabold text-sm mb-1" style={{ color: C.ink }}>{c.title}</div>
-            <div className="text-xs leading-relaxed" style={{ color: C.muted }}>{c.desc}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* E-Gen 바로가기 */}
-      <a href="https://www.e-gen.or.kr/egen/search_aed.do?searchType=map" target="_blank" rel="noopener noreferrer"
-         className="rounded-2xl p-4 mb-3 flex items-center gap-3 transition active:scale-[0.99]"
-         style={{ background: C.brand, textDecoration: "none" }}>
-        <div className="rounded-full flex items-center justify-center shrink-0" style={{ width: 44, height: 44, background: "rgba(255,255,255,0.15)" }}>
-          <MapPin size={22} color="#fff" />
-        </div>
-        <div className="flex-1">
-          <div className="font-extrabold text-white">E-Gen에서 내 주변 AED 찾기</div>
-          <div className="text-xs" style={{ color: "#B7C9E6" }}>주소를 입력하면 가까운 자동심장충격기 위치가 지도에 떠요.</div>
-        </div>
-        <ArrowRight size={22} color="#fff" />
-      </a>
-      <div className="rounded-lg p-2.5 mb-6 flex items-start gap-2 text-xs" style={{ background: "rgba(224,168,28,0.14)", color: "#E9C766", border: "1px solid rgba(224,168,28,0.3)" }}>
-        <AlertCircle size={14} className="shrink-0 mt-0.5" /> 설치 장소마다 사용 가능한 시간이 달라요. 상세보기에서 꼭 확인하세요.
-      </div>
-
-      {/* 4단계 순서 맞히기 */}
-      <div className="rounded-2xl p-5 sm:p-6" style={{ background: "#fff", border: `1px solid ${C.mint2}` }}>
-        <div className="flex items-center gap-2 mb-1">
-          <ListChecks size={18} color={C.brand} />
-          <span className="font-extrabold" style={{ color: C.ink }}>AED 사용 4단계 순서 맞히기</span>
-        </div>
-        <p className="text-xs mb-4" style={{ color: C.muted }}>
-          {done ? "완성했어요! 아래 순서를 소리 내어 한 번 더 읽어볼까요?" : `올바른 순서대로 카드를 눌러보세요. (${progress} / 4)`}
-        </p>
-
-        {/* 맞춘 순서 트랙 */}
-        <div className="grid grid-cols-4 gap-2 mb-4">
-          {[0,1,2,3].map((i) => {
-            const placed = i < progress;
-            const step = AED_STEPS[i];
-            return (
-              <div key={i} className="rounded-lg py-2 text-center" style={{
-                background: placed ? C.brand : C.mint,
-                color: placed ? "#fff" : "#9AAAC6",
-                border: `1px dashed ${placed ? C.brand : C.mint2}`,
-                minHeight: 46,
-              }}>
-                <div className="text-[10px] font-semibold">{i+1}단계</div>
-                <div className="text-xs font-extrabold leading-tight">{placed ? step.title : "?"}</div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 선택 버튼들 */}
-        <div className="grid sm:grid-cols-2 gap-2">
-          {SHUFFLED.map((step) => {
-            const used = AED_STEPS.findIndex((s) => s.n === step.n) < progress;
-            const isWrong = wrong === step.n;
-            return (
-              <button key={step.n} disabled={used || done} onClick={() => onPick(step)}
-                className="text-left rounded-xl p-3 transition active:scale-[0.98]"
-                style={{
-                  background: used ? C.mint : isWrong ? C.red : "#F5F8FE",
-                  border: `1px solid ${used ? C.mint2 : isWrong ? C.red2 : C.mint2}`,
-                  opacity: used ? 0.5 : 1,
-                  cursor: used || done ? "default" : "pointer",
-                }}>
-                <div className="font-extrabold text-sm mb-0.5" style={{ color: isWrong ? "#fff" : C.brand }}>{step.title}</div>
-                <div className="text-xs leading-snug" style={{ color: isWrong ? "#FFE1DE" : C.muted }}>{step.desc}</div>
-              </button>
-            );
-          })}
-        </div>
-
-        {done && (
-          <div className="rounded-xl p-3 mt-4 flex items-center gap-2 font-extrabold" style={{ background: C.mint, color: C.brand2 }}>
-            <CheckCircle2 size={18} /> 전원 → 패드 → 분석 → 제세동, 그리고 바로 가슴압박 재개!
-          </div>
-        )}
-        <div className="flex justify-end mt-3">
-          <button onClick={resetOrder} className="rounded-xl px-3.5 py-2 flex items-center gap-1.5 text-xs font-bold" style={{ background: C.mint, color: C.brand }}>
-            <RotateCcw size={14} /> 다시
-          </button>
-        </div>
-      </div>
-    </>
-  );
-}
-
-/* ---------------- Page ---------------- */
-
-function App() {
-  return (
-    <div style={{ background: `radial-gradient(120% 90% at 50% 0%, ${C.brand} 0%, ${C.forest} 62%)`, minHeight: "100vh", color: C.ink }}>
-      <div className="mx-auto px-4 sm:px-6 py-6" style={{ maxWidth: 880 }}>
-        <Trainer />
-
-        <div className="my-8 flex items-center gap-3">
-          <div style={{ height: 1, flex: 1, background: "rgba(255,255,255,0.15)" }} />
-          <span className="text-xs font-bold" style={{ color: "#9CB6DE" }}>AED 찾기 · 사용</span>
-          <div style={{ height: 1, flex: 1, background: "rgba(255,255,255,0.15)" }} />
-        </div>
-
-        <AedFinder />
-
-        <p className="text-center text-xs mt-8" style={{ color: "rgba(255,255,255,0.45)" }}>
-          부천형 공동교육과정 「보건」 · CPR·AED 응급대응 · 21~23차시
-        </p>
-      </div>
-    </div>
-  );
-}
-
-createRoot(document.getElementById("root")).render(<App />);
 </script>
 </body>
 </html>
