@@ -7,75 +7,98 @@
 <meta name="description" content="2026 부천형 공동교육과정 보건 32차시 수업 지도 허브" />
 <style>
   :root{
-    --cream:#F2EEE2; --paper:#FBF9F3; --ink:#2B2A26; --muted:#6B6456;
-    --accent:#C2410C; --accent2:#E07B3E; --line:#E4DECE; --cobalt:#1351AA;
+    --cream:#F3EFE3; --paper:#FBF9F3; --ink:#2B2A26; --muted:#6B6456;
+    --accent:#C2410C; --cobalt:#1351AA; --line:#E4DECE; --red:#DC2626;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;}
+  html,body{margin:0;height:100%;}
   body{
     font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
-    background:var(--cream); color:var(--ink);
+    background:
+      radial-gradient(60% 50% at 50% 0%, #FBF9F3 0%, var(--cream) 70%);
+    color:var(--ink); min-height:100vh;
   }
-  .wrap{max-width:1000px;margin:0 auto;padding:18px 16px 44px;}
+  .stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px 20px;}
+  .title{text-align:center;margin:0 0 10px;}
+  .title .t1{font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:-.5px;color:#243B53;line-height:1;}
+  .title .t2{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800;
+             color:var(--accent);background:#F6E7DD;border:1px solid #EBD3C4;padding:4px 12px;border-radius:999px;}
 
-  /* 지도 */
-  .mapbox{position:relative;width:100%;border-radius:18px;overflow:hidden;
-          box-shadow:0 10px 30px rgba(43,42,38,.14);background:var(--paper);}
-  .mapbox img{display:block;width:100%;height:auto;}
-  .hot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:14px;
-       transition:background .12s ease, box-shadow .12s ease;}
-  .hot:hover,.hot:focus-visible{background:rgba(194,65,12,.12);
-       box-shadow:0 0 0 3px rgba(194,65,12,.55) inset;outline:none;}
-  .hot.active{background:rgba(194,65,12,.16);box-shadow:0 0 0 3px var(--accent) inset;}
+  .mapwrap{position:relative;line-height:0;filter:drop-shadow(0 12px 28px rgba(43,42,38,.16));}
+  .mapwrap img{display:block;max-height:80vh;max-width:96vw;width:auto;height:auto;border-radius:14px;}
 
-  .hint{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0;}
+  /* 핀 */
+  .pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;background:none;border:0;padding:0;
+       filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));transition:transform .14s cubic-bezier(.34,1.56,.64,1);}
+  .pin svg{display:block;width:40px;height:50px;transform-origin:50% 100%;}
+  .pin .plabel{position:absolute;bottom:calc(100% - 2px);left:50%;transform:translateX(-50%);
+       white-space:nowrap;background:rgba(255,255,255,.95);border:1px solid var(--line);
+       color:var(--ink);font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+       box-shadow:0 2px 5px rgba(0,0,0,.12);line-height:1.2;}
+  .pin:hover,.pin:focus-visible{transform:translate(-50%,-100%) scale(1.14);outline:none;z-index:5;}
+  .pin.active{z-index:6;}
+  .pin .ring{transform-origin:50% 32%;animation:pulse 1.8s ease-out infinite;}
+  @keyframes pulse{0%{opacity:.5;transform:scale(1);}70%{opacity:0;transform:scale(1.9);}100%{opacity:0;}}
+
+  .hint{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center;}
   .hint b{color:var(--accent);}
 
-  /* 패널 */
-  .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;
-         padding:18px 18px 16px;margin-top:16px;}
-  .panel .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
-         background:#F6E7DD;color:var(--accent);margin-bottom:8px;}
-  .panel h2{margin:0 0 2px;font-size:20px;color:var(--ink);font-weight:800;}
-  .panel .pdesc{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;}
+  /* 바텀시트 */
+  .backdrop{position:fixed;inset:0;background:rgba(20,18,14,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;}
+  .backdrop.on{opacity:1;pointer-events:auto;}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(720px,100%);
+         background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);
+         z-index:21;transition:transform .26s cubic-bezier(.3,.8,.3,1);max-height:78vh;overflow:auto;padding:16px 18px 26px;}
+  .sheet.on{transform:translate(-50%,0);}
+  .sheet .grip{width:42px;height:5px;border-radius:99px;background:#DED8C8;margin:0 auto 12px;}
+  .sheet .shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#F6E7DD;color:var(--accent);margin-bottom:6px;}
+  .sheet h2{margin:0 0 2px;font-size:20px;font-weight:900;color:var(--ink);}
+  .pdesc{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;}
+  .xbtn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;
+        font-size:16px;color:var(--muted);line-height:1;}
   .ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;}
   .ses .range{font-size:11px;font-weight:800;color:var(--accent);}
   .ses .stitle{font-size:14px;font-weight:800;color:var(--ink);margin:1px 0 10px;}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;
-       border-radius:10px;text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#F3EFE4;color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;
+       text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#F3EFE4;color:var(--ink);}
   .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
   .btn.soon{background:#F4F1EA;color:#A9A192;border-color:#ECE7DA;cursor:default;}
   .btn svg{width:15px;height:15px;}
-  .welcome{color:var(--muted);font-size:13px;line-height:1.7;}
-  .foot{text-align:center;color:#9C9484;font-size:11px;margin-top:22px;line-height:1.7;}
+  .foot{margin-top:16px;font-size:11px;color:#9C9484;text-align:center;line-height:1.7;}
   .foot b{color:#6B6456;}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="mapbox" id="mapbox">
-    <img src="map.png" alt="건강보건학교 보건 수업 지도" />
-    <!-- 핫스팟은 JS가 번호 위치에 맞춰 올립니다 -->
-  </div>
-  <p class="hint">● 지도의 <b>번호 ①~⑤</b>를 눌러 단원을 열어보세요</p>
-
-  <div class="panel" id="panel">
-    <p class="welcome">지도 위 다섯 구역이 단원이에요. 지금은 <b>④ 건강안전과 응급처치</b> 안의 21~23차시 CPR·AED 트레이너가 연결되어 있어요. 번호를 눌러보세요.</p>
+<div class="stage">
+  <div class="title">
+    <div class="t1">2026 공동교육과정</div>
+    <div class="t2">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      보건 수업 지도
+    </div>
   </div>
 
-  <p class="foot">
-    2026 공동교육과정 「보건」 · 수업 지도 허브<br/>
-    <b>이 지도</b>는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 <b>제출</b>은 구글 클래스룸에서 받아요.
-  </p>
+  <div class="mapwrap" id="mapwrap">
+    <img src="map.png" alt="건강보건학교 캠퍼스 지도" />
+  </div>
+
+  <p class="hint">● 지도의 <b>핀</b>을 눌러 단원을 열어보세요 · 전체 32차시</p>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <div id="sheetbody"></div>
+  <p class="foot">이 지도는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 <b>제출</b>은 구글 클래스룸에서 받아요.</p>
 </div>
 
 <script>
-// 핫스팟 좌표(%) — 그림에 인쇄된 번호/라벨 위치에 맞춤 {left,top,w,h}
+// 핀 tip 좌표(%) — 건물 위치 기준
 const DISTRICTS = [
   {
-    id:1, box:{left:7.0, top:19.5, w:21, h:10}, name:"건강증진과 질병예방",
+    id:1, x:30.5, y:30, name:"건강증진과 질병예방", color:"#1351AA",
     tag:"1단원", desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 구역이에요.",
     sessions:[
       {range:"1~2차시", title:"건강증진과 건강결정요인"},
@@ -83,7 +106,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:2, box:{left:76.5, top:50.5, w:21.5, h:9}, name:"정서와 정신건강",
+    id:2, x:71, y:60, name:"정서와 정신건강", color:"#1351AA",
     tag:"2단원", desc:"의약품과 중독, 정서·정신건강을 배우는 구역이에요.",
     sessions:[
       {range:"5~6차시", title:"의약품·중독 (NIE)"},
@@ -91,7 +114,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:3, box:{left:77.0, top:18.5, w:20, h:9}, name:"성과 건강",
+    id:3, x:71, y:28, name:"성과 건강", color:"#1351AA",
     tag:"3단원", desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 구역이에요.",
     sessions:[
       {range:"10~13차시", title:"성역할·신체상 / 성적 자기결정권"},
@@ -99,7 +122,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:4, box:{left:5.0, top:45.0, w:21, h:10}, name:"건강안전과 응급처치", highlight:true,
+    id:4, x:22, y:48, name:"건강안전과 응급처치", color:"#DC2626", highlight:true,
     tag:"4단원", desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 구역이에요.",
     sessions:[
       {range:"17~20차시", title:"급·만성 질병 / 감염병·면역·직업병"},
@@ -108,7 +131,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:5, box:{left:7.0, top:72.0, w:21, h:10}, name:"건강자원과 건강문화",
+    id:5, x:30, y:76, name:"건강자원과 건강문화", color:"#1351AA",
     tag:"5단원", desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 구역이에요.",
     sessions:[
       {range:"27~29차시", title:"건강자원과 건강문화"},
@@ -117,19 +140,27 @@ const DISTRICTS = [
   },
 ];
 
-const mapbox=document.getElementById("mapbox");
+const wrap=document.getElementById("mapwrap");
 DISTRICTS.forEach(d=>{
   const b=document.createElement("button");
-  b.className="hot";
-  b.style.left=d.box.left+"%"; b.style.top=d.box.top+"%";
-  b.style.width=d.box.w+"%"; b.style.height=d.box.h+"%";
-  b.setAttribute("aria-label", d.name);
-  b.dataset.id=d.id;
-  b.addEventListener("click",()=>select(d.id));
-  mapbox.appendChild(b);
+  b.className="pin"; b.style.left=d.x+"%"; b.style.top=d.y+"%";
+  b.dataset.id=d.id; b.setAttribute("aria-label",d.name);
+  const ring = d.highlight ? `<circle class="ring" cx="20" cy="16" r="15" fill="none" stroke="${d.color}" stroke-width="2"/>` : "";
+  b.innerHTML = `
+    <span class="plabel">${d.name}</span>
+    <svg viewBox="0 0 40 50">
+      ${ring}
+      <path d="M20 49 C8 32 3 26 3 17 A17 17 0 1 1 37 17 C37 26 32 32 20 49 Z" fill="${d.color}"/>
+      <circle cx="20" cy="17" r="10" fill="#fff"/>
+      <text x="20" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="${d.color}">${d.id}</text>
+    </svg>`;
+  b.addEventListener("click",()=>openSheet(d.id));
+  wrap.appendChild(b);
 });
 
-const panel=document.getElementById("panel");
+const sheet=document.getElementById("sheet");
+const backdrop=document.getElementById("backdrop");
+const sheetbody=document.getElementById("sheetbody");
 const ICONS={
   tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/></svg>',
@@ -137,30 +168,31 @@ const ICONS={
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
 };
 
-function select(id){
-  document.querySelectorAll(".hot").forEach(p=>p.classList.toggle("active", p.dataset.id==String(id)));
+function openSheet(id){
+  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("active",p.dataset.id==String(id)));
   const d=DISTRICTS.find(x=>x.id===id);
-  let html=`<span class="ptag">${d.tag}</span><h2>${d.name}</h2><p class="pdesc">${d.desc}</p>`;
+  let html=`<div class="shead"><div><span class="ptag">${d.tag}</span><h2>${d.id}. ${d.name}</h2></div>
+            <button class="xbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div>
+            <p class="pdesc">${d.desc}</p>`;
   d.sessions.forEach(s=>{
-    const live = s.live && s.tool;
-    const toolBtn = live
-      ? `<a class="btn primary" href="${s.tool}">${ICONS.tool} 웹도구 열기</a>`
-      : `<span class="btn soon">${ICONS.tool} 웹도구 준비 중</span>`;
-    html += `
-      <div class="ses">
-        <div class="range">${s.range}</div>
-        <div class="stitle">${s.title}</div>
-        <div class="btns">
-          ${toolBtn}
-          <span class="btn soon">${ICONS.book} 워크북 받기</span>
-          <span class="btn soon">${ICONS.share} 패들렛</span>
-          <span class="btn soon">${ICONS.send} 클래스룸 제출</span>
-        </div>
-      </div>`;
+    const live=s.live&&s.tool;
+    const toolBtn=live?`<a class="btn primary" href="${s.tool}">${ICONS.tool} 웹도구 열기</a>`
+                      :`<span class="btn soon">${ICONS.tool} 웹도구 준비 중</span>`;
+    html+=`<div class="ses"><div class="range">${s.range}</div><div class="stitle">${s.title}</div>
+           <div class="btns">${toolBtn}
+             <span class="btn soon">${ICONS.book} 워크북 받기</span>
+             <span class="btn soon">${ICONS.share} 패들렛</span>
+             <span class="btn soon">${ICONS.send} 클래스룸 제출</span></div></div>`;
   });
-  panel.innerHTML=html;
-  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  sheetbody.innerHTML=html;
+  sheet.classList.add("on"); backdrop.classList.add("on");
 }
+function closeSheet(){
+  sheet.classList.remove("on"); backdrop.classList.remove("on");
+  document.querySelectorAll(".pin").forEach(p=>p.classList.remove("active"));
+}
+backdrop.addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 </script>
 </body>
 </html>
