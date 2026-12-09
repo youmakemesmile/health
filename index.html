@@ -3,194 +3,177 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>보건 수업 지도 · 2026 공동교육과정</title>
-<meta name="description" content="2026 부천형 공동교육과정 보건 32차시 수업 지도 허브" />
+<title>보건수업 도장깨기 · 2026 공동교육과정</title>
+<meta name="description" content="2026 부천형 공동교육과정 보건 32차시 수업 지도 — 보건수업 도장깨기" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#F3EFE3; --paper:#FBF9F3; --ink:#2B2A26; --muted:#6B6456;
-    --accent:#C2410C; --cobalt:#1351AA; --line:#E4DECE; --red:#DC2626;
-  }
+  :root{ --cobalt:#0143A5; --ink:#15233B; --muted:#6B7482; --line:#E8EAEF; }
   *{box-sizing:border-box;}
-  html,body{margin:0;height:100%;}
-  body{
-    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
-    background:
-      radial-gradient(60% 50% at 50% 0%, #FBF9F3 0%, var(--cream) 70%);
-    color:var(--ink); min-height:100vh;
-  }
-  .stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px 20px;}
-  .title{text-align:center;margin:0 0 10px;}
-  .title .t1{font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:-.5px;color:#243B53;line-height:1;}
-  .title .t2{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800;
-             color:var(--accent);background:#F6E7DD;border:1px solid #EBD3C4;padding:4px 12px;border-radius:999px;}
+  html,body{margin:0;background:var(--cobalt);}
+  body{font-family:'Pretendard','Malgun Gothic','맑은 고딕',-apple-system,sans-serif;color:var(--ink);}
 
-  .mapwrap{position:relative;line-height:0;filter:drop-shadow(0 12px 28px rgba(43,42,38,.16));}
-  .mapwrap img{display:block;max-height:80vh;max-width:96vw;width:auto;height:auto;border-radius:14px;}
+  .scaler{position:relative;width:100%;overflow:hidden;}
+  .board{position:absolute;top:0;left:0;transform-origin:top left;}
+  .board .map{position:absolute;display:block;}
+  .lines{position:absolute;top:0;left:0;pointer-events:none;}
 
-  /* 핀 */
-  .pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;background:none;border:0;padding:0;
-       filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));transition:transform .14s cubic-bezier(.34,1.56,.64,1);}
-  .pin svg{display:block;width:48px;height:60px;transform-origin:50% 100%;}
-  .pin .plabel{position:absolute;bottom:calc(100% - 2px);left:50%;transform:translateX(-50%);
-       white-space:nowrap;background:rgba(255,255,255,.96);border:1px solid var(--line);
-       color:var(--ink);font-size:clamp(13px,1.15vw,16px);font-weight:800;padding:4px 12px;border-radius:999px;
-       box-shadow:0 2px 6px rgba(0,0,0,.14);line-height:1.2;}
-  .pin:hover,.pin:focus-visible{transform:translate(-50%,-100%) scale(1.14);outline:none;z-index:5;}
-  .pin.active{z-index:6;}
-  .pin .ring{transform-origin:50% 32%;animation:pulse 1.8s ease-out infinite;}
-  @keyframes pulse{0%{opacity:.5;transform:scale(1);}70%{opacity:0;transform:scale(1.9);}100%{opacity:0;}}
+  /* 제목 */
+  .title{position:absolute;color:#fff;}
+  .title .eye{font-family:'Pretendard',sans-serif;font-size:19px;font-weight:700;letter-spacing:.32em;opacity:.85;margin-bottom:10px;}
+  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:76px;line-height:.98;letter-spacing:0;}
+  .title .mk .hl{color:#FFD23F;}
 
-  .hint{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center;}
-  .hint b{color:var(--accent);}
+  /* 콜아웃 핀 */
+  .pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;}
+  .pin .circle{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;
+       border:5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.33);transition:transform .15s ease;background:#9ec;}
+  .pin .circle img{position:absolute;max-width:none;}
+  .pin:hover .circle{transform:scale(1.08);}
+  .pin .num{position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:var(--c);
+       color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;
+       border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Pretendard',sans-serif;}
+  .pin .lbl{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;
+       background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;
+       box-shadow:0 3px 8px rgba(0,0,0,.25);font-family:'Pretendard',sans-serif;}
+  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 8px);}
+  .pin.live .circle{border-color:#FFD23F;}
 
   /* 바텀시트 */
-  .backdrop{position:fixed;inset:0;background:rgba(20,18,14,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;}
+  .backdrop{position:fixed;inset:0;background:rgba(5,15,40,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;}
   .backdrop.on{opacity:1;pointer-events:auto;}
-  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(720px,100%);
-         background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);
-         z-index:21;transition:transform .26s cubic-bezier(.3,.8,.3,1);max-height:78vh;overflow:auto;padding:16px 18px 26px;}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(680px,100%);background:#fff;
+         border-radius:22px 22px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.3);z-index:31;
+         transition:transform .26s cubic-bezier(.3,.8,.3,1);max-height:82vh;overflow:auto;padding:16px 20px 28px;}
   .sheet.on{transform:translate(-50%,0);}
-  .sheet .grip{width:42px;height:5px;border-radius:99px;background:#DED8C8;margin:0 auto 12px;}
-  .sheet .shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-  .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#F6E7DD;color:var(--accent);margin-bottom:6px;}
-  .sheet h2{margin:0 0 2px;font-size:20px;font-weight:900;color:var(--ink);}
-  .pdesc{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;}
-  .xbtn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;
-        font-size:16px;color:var(--muted);line-height:1;}
-  .ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;}
-  .ses .range{font-size:11px;font-weight:800;color:var(--accent);}
-  .ses .stitle{font-size:14px;font-weight:800;color:var(--ink);margin:1px 0 10px;}
+  .grip{width:42px;height:5px;border-radius:99px;background:#E2E5EA;margin:0 auto 14px;}
+  .shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .ptag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px;letter-spacing:.04em;}
+  .sheet h2{margin:0 0 2px;font-size:21px;font-weight:800;letter-spacing:-.5px;}
+  .pdesc{margin:0 0 15px;font-size:13.5px;color:var(--muted);line-height:1.65;}
+  .xbtn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--muted);}
+  .ses{border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;background:#FAFBFC;}
+  .ses .range{font-size:11px;font-weight:800;letter-spacing:.04em;}
+  .ses .stitle{font-size:14.5px;font-weight:800;margin:2px 0 11px;letter-spacing:-.3px;}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;
-       text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#F3EFE4;color:var(--ink);}
-  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .btn.soon{background:#F4F1EA;color:#A9A192;border-color:#ECE7DA;cursor:default;}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:11px;
+       text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--ink);}
+  .btn.primary{color:#fff;border:0;}
+  .btn.soon{background:#F3F4F6;color:#A6ADB8;border-color:#EDEFF2;cursor:default;}
   .btn svg{width:15px;height:15px;}
-  .foot{margin-top:16px;font-size:11px;color:#9C9484;text-align:center;line-height:1.7;}
-  .foot b{color:#6B6456;}
+  .foot-note{margin-top:14px;font-size:11.5px;color:#9AA2AE;text-align:center;line-height:1.7;}
+
+  .copyright{position:absolute;color:rgba(255,255,255,.6);font-size:12px;font-family:'Pretendard',sans-serif;}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="title">
-    <div class="t1">2026 공동교육과정</div>
-    <div class="t2">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      보건 수업 지도
+<div class="scaler" id="scaler">
+  <div class="board" id="board">
+    <img class="map" id="mapimg" src="map.png" alt="보건 수업 캠퍼스 지도" />
+    <svg class="lines" id="lines"></svg>
+    <div class="title" id="title">
+      <div class="eye">2026 공동교육과정 · 보건</div>
+      <div class="mk">보건수업<br><span class="hl">도장깨기</span></div>
     </div>
+    <div id="pins"></div>
+    <div class="copyright" id="cpr">© 2026 현선쌤 · 보건수업 도장깨기</div>
   </div>
-
-  <div class="mapwrap" id="mapwrap">
-    <img src="map.png" alt="건강보건학교 캠퍼스 지도" />
-  </div>
-
-  <p class="hint">● 지도의 <b>핀</b>을 눌러 단원을 열어보세요 · 전체 32차시</p>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
-  <div class="grip"></div>
-  <div id="sheetbody"></div>
-  <p class="foot">이 지도는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 <b>제출</b>은 구글 클래스룸에서 받아요.</p>
+  <div class="grip"></div><div id="sheetbody"></div>
+  <p class="foot-note">이 지도는 수업 자료·웹도구·다운로드를 모으는 곳이에요. 과제 제출은 구글 클래스룸에서 받아요.</p>
 </div>
 
 <script>
-// 핀 tip 좌표(%) — 건물 위치 기준
-const DISTRICTS = [
-  {
-    id:1, x:48, y:23, name:"건강증진과 질병예방", color:"#1351AA",
-    tag:"1단원", desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 구역이에요.",
-    sessions:[
-      {range:"1~2차시", title:"건강증진과 건강결정요인"},
-      {range:"3~4차시", title:"건강증진과 질병예방"},
-    ]
-  },
-  {
-    id:2, x:23, y:20, name:"정서와 정신건강", color:"#1351AA",
-    tag:"2단원", desc:"의약품과 중독, 정서·정신건강을 배우는 구역이에요.",
-    sessions:[
-      {range:"5~6차시", title:"의약품·중독 (NIE)"},
-      {range:"7~9차시", title:"정서·정신건강"},
-    ]
-  },
-  {
-    id:3, x:26, y:56, name:"성과 건강", color:"#1351AA",
-    tag:"3단원", desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 구역이에요.",
-    sessions:[
-      {range:"10~13차시", title:"성역할·신체상 / 성적 자기결정권"},
-      {range:"14~16차시", title:"성매개감염병·디지털 성폭력"},
-    ]
-  },
-  {
-    id:4, x:75, y:62, name:"건강안전과 응급처치", color:"#DC2626", highlight:true,
-    tag:"4단원", desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 구역이에요.",
-    sessions:[
-      {range:"17~20차시", title:"급·만성 질병 / 감염병·면역·직업병"},
-      {range:"21~23차시", title:"CPR·AED 실습", tool:"cpr.html", live:true},
-      {range:"24~26차시", title:"응급처치 / AED 심화"},
-    ]
-  },
-  {
-    id:5, x:77, y:34, name:"건강자원과 건강문화", color:"#1351AA",
-    tag:"5단원", desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 구역이에요.",
-    sessions:[
-      {range:"27~29차시", title:"건강자원과 건강문화"},
-      {range:"30~32차시", title:"기후와 건강 / 미디어 분석 방탈출 / 종합"},
-    ]
-  },
+// 디자인 좌표계 (코발트 보드). 이미지(1344x756)를 (MX,MY)에 배치
+const IMW=1344, IMH=756, MX=150, MY=160, BW=IMW+MX*2, BH=IMH+MY+150; // 보드 1644 x 1066
+const Z=2.0, D=96; // 콜아웃 확대율 / 지름
+
+// bx,by = 이미지 내 건물 좌표 / cx,cy = 보드 내 콜아웃 중심
+const UNITS=[
+  { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:822, cy:70, lblTop:false,
+    desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
+    sessions:[{range:"1~2차시",title:"건강증진과 건강결정요인"},{range:"3~4차시",title:"건강증진과 질병예방"}] },
+  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:300, by:255, cx:78, cy:430, lblTop:false,
+    desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
+    sessions:[{range:"5~6차시",title:"의약품·중독 (NIE)"},{range:"7~9차시",title:"정서·정신건강"}] },
+  { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:700, cy:1000, lblTop:true,
+    desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 단원이에요.",
+    sessions:[{range:"10~13차시",title:"성역할·신체상 / 성적 자기결정권"},{range:"14~16차시",title:"성매개감염병·디지털 성폭력"}] },
+  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1566, cy:640, lblTop:false, live:true,
+    desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 단원이에요.",
+    sessions:[{range:"17~20차시",title:"급·만성 질병 / 감염병·면역·직업병"},{range:"21~23차시",title:"CPR·AED 실습",tool:"cpr.html",liveTool:true},{range:"24~26차시",title:"응급처치 / AED 심화"}] },
+  { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1300, cy:110, lblTop:false,
+    desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 단원이에요.",
+    sessions:[{range:"27~29차시",title:"건강자원과 건강문화"},{range:"30~32차시",title:"기후와 건강 / 미디어 분석 방탈출 / 종합"}] },
 ];
 
-const wrap=document.getElementById("mapwrap");
-DISTRICTS.forEach(d=>{
+const board=document.getElementById("board"), scaler=document.getElementById("scaler");
+const mapimg=document.getElementById("mapimg"), lines=document.getElementById("lines"), pinsEl=document.getElementById("pins");
+board.style.width=BW+"px"; board.style.height=BH+"px"; board.style.background="var(--cobalt)";
+mapimg.style.left=MX+"px"; mapimg.style.top=MY+"px"; mapimg.style.width=IMW+"px"; mapimg.style.height=IMH+"px";
+lines.setAttribute("viewBox",`0 0 ${BW} ${BH}`); lines.setAttribute("width",BW); lines.setAttribute("height",BH);
+document.getElementById("title").style.left="78px"; document.getElementById("title").style.top="66px";
+document.getElementById("cpr").style.left="80px"; document.getElementById("cpr").style.top=(BH-40)+"px";
+
+// 연결선 + 건물 점
+let svg="";
+UNITS.forEach(u=>{
+  const px=u.bx+MX, py=u.by+MY;
+  svg+=`<line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".92"/>`;
+  svg+=`<circle cx="${px}" cy="${py}" r="6" fill="#fff"/><circle cx="${px}" cy="${py}" r="3" fill="${u.c}"/>`;
+});
+lines.innerHTML=svg;
+
+// 콜아웃 핀
+UNITS.forEach(u=>{
   const b=document.createElement("button");
-  b.className="pin"; b.style.left=d.x+"%"; b.style.top=d.y+"%";
-  b.dataset.id=d.id; b.setAttribute("aria-label",d.name);
-  const ring = d.highlight ? `<circle class="ring" cx="20" cy="16" r="15" fill="none" stroke="${d.color}" stroke-width="2"/>` : "";
-  b.innerHTML = `
-    <span class="plabel">${d.name}</span>
-    <svg viewBox="0 0 40 50">
-      ${ring}
-      <path d="M20 49 C8 32 3 26 3 17 A17 17 0 1 1 37 17 C37 26 32 32 20 49 Z" fill="${d.color}"/>
-      <circle cx="20" cy="17" r="10" fill="#fff"/>
-      <text x="20" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="${d.color}">${d.id}</text>
-    </svg>`;
-  b.addEventListener("click",()=>openSheet(d.id));
-  wrap.appendChild(b);
+  b.className="pin"+(u.lblTop?" lblTop":"")+(u.live?" live":"");
+  b.style.left=u.cx+"px"; b.style.top=u.cy+"px"; b.style.setProperty('--c',u.c);
+  const ix=D/2 - u.bx*Z, iy=D/2 - u.by*Z;
+  b.innerHTML=`
+    <div class="circle"><img src="map.png" style="width:${IMW*Z}px;height:${IMH*Z}px;left:${ix}px;top:${iy}px;" alt=""></div>
+    <div class="num">${u.id}</div>
+    <div class="lbl">${u.name}</div>`;
+  b.addEventListener("click",()=>openSheet(u.id));
+  pinsEl.appendChild(b);
 });
 
-const sheet=document.getElementById("sheet");
-const backdrop=document.getElementById("backdrop");
-const sheetbody=document.getElementById("sheetbody");
-const ICONS={
-  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>',
-  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/></svg>',
-  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
-  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
-};
+function fit(){
+  const sw=scaler.clientWidth, sh=window.innerHeight;
+  const sc=Math.min(sw/BW, (sh*0.97)/BH);
+  board.style.transform=`scale(${sc})`;
+  board.style.left=Math.max(0,(sw-BW*sc)/2)+"px";
+  scaler.style.height=(BH*sc)+"px";
+}
+window.addEventListener("resize",fit); window.addEventListener("load",fit); fit();
 
+// 시트
+const sheet=document.getElementById("sheet"), backdrop=document.getElementById("backdrop"), sheetbody=document.getElementById("sheetbody");
+const ICON={tool:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/>',
+  book:'<path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'};
+const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 function openSheet(id){
-  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("active",p.dataset.id==String(id)));
-  const d=DISTRICTS.find(x=>x.id===id);
-  let html=`<div class="shead"><div><span class="ptag">${d.tag}</span><h2>${d.id}. ${d.name}</h2></div>
-            <button class="xbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div>
-            <p class="pdesc">${d.desc}</p>`;
-  d.sessions.forEach(s=>{
-    const live=s.live&&s.tool;
-    const toolBtn=live?`<a class="btn primary" href="${s.tool}">${ICONS.tool} 웹도구 열기</a>`
-                      :`<span class="btn soon">${ICONS.tool} 웹도구 준비 중</span>`;
-    html+=`<div class="ses"><div class="range">${s.range}</div><div class="stitle">${s.title}</div>
-           <div class="btns">${toolBtn}
-             <span class="btn soon">${ICONS.book} 워크북 받기</span>
-             <span class="btn soon">${ICONS.share} 패들렛</span>
-             <span class="btn soon">${ICONS.send} 클래스룸 제출</span></div></div>`;
+  const u=UNITS.find(x=>x.id===id);
+  let h=`<div class="shead"><div><span class="ptag" style="background:${u.c}22;color:${u.c}">${u.id}단원</span>
+    <h2>${u.name}</h2></div><button class="xbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div>
+    <p class="pdesc">${u.desc}</p>`;
+  u.sessions.forEach(s=>{
+    const live=s.liveTool&&s.tool;
+    const tb=live?`<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
+                 :`<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
+    h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
+      <div class="btns">${tb}<span class="btn soon">${sv('book')} 워크북 받기</span>
+      <span class="btn soon">${sv('share')} 패들렛</span><span class="btn soon">${sv('send')} 클래스룸 제출</span></div></div>`;
   });
-  sheetbody.innerHTML=html;
-  sheet.classList.add("on"); backdrop.classList.add("on");
+  sheetbody.innerHTML=h; sheet.classList.add("on"); backdrop.classList.add("on");
 }
-function closeSheet(){
-  sheet.classList.remove("on"); backdrop.classList.remove("on");
-  document.querySelectorAll(".pin").forEach(p=>p.classList.remove("active"));
-}
+function closeSheet(){ sheet.classList.remove("on"); backdrop.classList.remove("on"); }
 backdrop.addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 </script>
