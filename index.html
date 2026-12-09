@@ -21,8 +21,8 @@
   /* 제목 */
   .title{position:absolute;color:#fff;}
   .title .eye{font-family:'Jua',sans-serif;font-size:28px;letter-spacing:.03em;opacity:.95;margin-bottom:10px;}
-  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:84px;line-height:1.04;}
-  .title .mk span{display:inline-block;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:4px 6px 0 rgba(3,18,55,.42);}
+  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:100px;line-height:1.0;color:#fff;}
+  .title .mk .hl{color:var(--gold);}
 
   /* 좌하단 안내 패널 */
   .panelbox{position:absolute;color:#fff;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.22);
@@ -46,13 +46,14 @@
   .pin .num{position:absolute;top:-11px;left:-11px;width:46px;height:46px;border-radius:50%;background:var(--c);
        color:#fff;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;
        border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Pretendard',sans-serif;}
-  .pin .lbl{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;
-       color:#fff;font-weight:800;font-size:22px;font-family:'Pretendard',sans-serif;
-       text-shadow:0 2px 6px rgba(0,10,40,.6),0 0 2px rgba(0,10,40,.8);}
-  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 12px);}
+  .pin .lbl{position:absolute;left:50%;top:calc(100% + 22px);transform:translateX(-50%);white-space:nowrap;
+       color:#fff;font-weight:800;font-size:32px;font-family:'Pretendard',sans-serif;
+       text-shadow:0 2px 8px rgba(0,10,40,.7),0 0 3px rgba(0,10,40,.9);}
+  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 22px);}
   .pin.live .circle{border-color:var(--gold);}
 
   .copyright{position:absolute;color:rgba(255,255,255,.78);font-size:17px;font-weight:600;font-family:'Pretendard',sans-serif;}
+  .stu{position:absolute;display:block;filter:drop-shadow(0 7px 12px rgba(0,0,0,.3));}
 
   /* 바텀시트 */
   .backdrop{position:fixed;inset:0;background:rgba(5,15,40,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;}
@@ -85,10 +86,7 @@
     <svg class="lines" id="lines"></svg>
     <div class="title" id="title">
       <div class="eye">2026 공동교육과정 · 보건</div>
-      <div class="mk">
-        <span style="color:#FF5A3C;transform:rotate(-4deg)">보</span><span style="color:#FFC21E;transform:rotate(2deg)">건</span><span style="color:#2ECC71;transform:rotate(-2deg)">수</span><span style="color:#4AA3FF;transform:rotate(3deg)">업</span><br>
-        <span style="color:#FF8FB1;transform:rotate(3deg)">도</span><span style="color:#FFC21E;transform:rotate(-3deg)">장</span><span style="color:#2ECC71;transform:rotate(2deg)">깨</span><span style="color:#FF5A3C;transform:rotate(-2deg)">기</span>
-      </div>
+      <div class="mk">보건수업<br><span class="hl">도장깨기</span></div>
     </div>
     <div class="panelbox" id="panelbox">
       <div class="ph">과정 안내</div>
@@ -105,7 +103,7 @@
     </div>
     <svg id="people" style="position:absolute;top:0;left:0;pointer-events:none;"></svg>
     <div id="pins"></div>
-    <div class="copyright" id="cpr">© 2026 현선쌤 · 보건수업 도장깨기</div>
+    <div class="copyright" id="cpr">© 2026 HongHyunseonT All rights reserved.</div>
   </div>
 </div>
 
@@ -129,7 +127,7 @@ const UNITS=[
   { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1095, cy:1150, lblTop:true,
     desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 단원이에요.",
     sessions:[{range:"10~13차시",title:"성역할·신체상 / 성적 자기결정권"},{range:"14~16차시",title:"성매개감염병·디지털 성폭력"}] },
-  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1792, cy:660, lblTop:false, live:true,
+  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1735, cy:660, lblTop:false, live:true,
     desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 단원이에요.",
     sessions:[{range:"17~20차시",title:"급·만성 질병 / 감염병·면역·직업병"},{range:"21~23차시",title:"CPR·AED 실습",tool:"cpr.html",liveTool:true},{range:"24~26차시",title:"응급처치 / AED 심화"}] },
   { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1664, cy:165, lblTop:false,
@@ -189,7 +187,10 @@ function kid(x,y,s,uni,skin,hair,pack){
     <path d="M34 38 Q38.5 42 43 38" fill="none" stroke-width="2.4"/>
   </g>`;
 }
-people.innerHTML = ""; // 지도 든 학생 일러스트는 생성 이미지로 교체 예정
+people.innerHTML = "";
+const mkStu=(src,l,t,h)=>{const im=document.createElement('img');im.className='stu';im.src=src;im.style.left=l+'px';im.style.top=t+'px';im.style.height=h+'px';board.appendChild(im);};
+mkStu('student_boy.png', 120, 770, 330);
+mkStu('student_girl.png', 275, 715, 372);
 
 function fit(){
   const sw=scaler.clientWidth, sh=window.innerHeight;
