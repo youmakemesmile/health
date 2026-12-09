@@ -30,11 +30,11 @@
   /* 핀 */
   .pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;background:none;border:0;padding:0;
        filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));transition:transform .14s cubic-bezier(.34,1.56,.64,1);}
-  .pin svg{display:block;width:40px;height:50px;transform-origin:50% 100%;}
+  .pin svg{display:block;width:48px;height:60px;transform-origin:50% 100%;}
   .pin .plabel{position:absolute;bottom:calc(100% - 2px);left:50%;transform:translateX(-50%);
-       white-space:nowrap;background:rgba(255,255,255,.95);border:1px solid var(--line);
-       color:var(--ink);font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
-       box-shadow:0 2px 5px rgba(0,0,0,.12);line-height:1.2;}
+       white-space:nowrap;background:rgba(255,255,255,.96);border:1px solid var(--line);
+       color:var(--ink);font-size:clamp(13px,1.15vw,16px);font-weight:800;padding:4px 12px;border-radius:999px;
+       box-shadow:0 2px 6px rgba(0,0,0,.14);line-height:1.2;}
   .pin:hover,.pin:focus-visible{transform:translate(-50%,-100%) scale(1.14);outline:none;z-index:5;}
   .pin.active{z-index:6;}
   .pin .ring{transform-origin:50% 32%;animation:pulse 1.8s ease-out infinite;}
@@ -98,7 +98,7 @@
 // 핀 tip 좌표(%) — 건물 위치 기준
 const DISTRICTS = [
   {
-    id:1, x:30.5, y:30, name:"건강증진과 질병예방", color:"#1351AA",
+    id:1, x:48, y:23, name:"건강증진과 질병예방", color:"#1351AA",
     tag:"1단원", desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 구역이에요.",
     sessions:[
       {range:"1~2차시", title:"건강증진과 건강결정요인"},
@@ -106,7 +106,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:2, x:71, y:60, name:"정서와 정신건강", color:"#1351AA",
+    id:2, x:23, y:20, name:"정서와 정신건강", color:"#1351AA",
     tag:"2단원", desc:"의약품과 중독, 정서·정신건강을 배우는 구역이에요.",
     sessions:[
       {range:"5~6차시", title:"의약품·중독 (NIE)"},
@@ -114,7 +114,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:3, x:71, y:28, name:"성과 건강", color:"#1351AA",
+    id:3, x:26, y:56, name:"성과 건강", color:"#1351AA",
     tag:"3단원", desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 구역이에요.",
     sessions:[
       {range:"10~13차시", title:"성역할·신체상 / 성적 자기결정권"},
@@ -122,7 +122,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:4, x:22, y:48, name:"건강안전과 응급처치", color:"#DC2626", highlight:true,
+    id:4, x:75, y:62, name:"건강안전과 응급처치", color:"#DC2626", highlight:true,
     tag:"4단원", desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 구역이에요.",
     sessions:[
       {range:"17~20차시", title:"급·만성 질병 / 감염병·면역·직업병"},
@@ -131,7 +131,7 @@ const DISTRICTS = [
     ]
   },
   {
-    id:5, x:30, y:76, name:"건강자원과 건강문화", color:"#1351AA",
+    id:5, x:77, y:34, name:"건강자원과 건강문화", color:"#1351AA",
     tag:"5단원", desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 구역이에요.",
     sessions:[
       {range:"27~29차시", title:"건강자원과 건강문화"},
@@ -152,7 +152,7 @@ DISTRICTS.forEach(d=>{
       ${ring}
       <path d="M20 49 C8 32 3 26 3 17 A17 17 0 1 1 37 17 C37 26 32 32 20 49 Z" fill="${d.color}"/>
       <circle cx="20" cy="17" r="10" fill="#fff"/>
-      <text x="20" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="${d.color}">${d.id}</text>
+      <text x="20" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="${d.color}">${d.id}</text>
     </svg>`;
   b.addEventListener("click",()=>openSheet(d.id));
   wrap.appendChild(b);
