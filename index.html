@@ -21,8 +21,8 @@
   /* 제목 */
   .title{position:absolute;color:#fff;}
   .title .eye{font-family:'Jua',sans-serif;font-size:28px;letter-spacing:.03em;opacity:.95;margin-bottom:10px;}
-  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:82px;line-height:.96;}
-  .title .mk .hl{color:var(--gold);}
+  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:84px;line-height:1.04;}
+  .title .mk span{display:inline-block;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:4px 6px 0 rgba(3,18,55,.42);}
 
   /* 좌하단 안내 패널 */
   .panelbox{position:absolute;color:#fff;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.22);
@@ -85,7 +85,10 @@
     <svg class="lines" id="lines"></svg>
     <div class="title" id="title">
       <div class="eye">2026 공동교육과정 · 보건</div>
-      <div class="mk">보건수업<br><span class="hl">도장깨기</span></div>
+      <div class="mk">
+        <span style="color:#FF5A3C;transform:rotate(-4deg)">보</span><span style="color:#FFC21E;transform:rotate(2deg)">건</span><span style="color:#2ECC71;transform:rotate(-2deg)">수</span><span style="color:#4AA3FF;transform:rotate(3deg)">업</span><br>
+        <span style="color:#FF8FB1;transform:rotate(3deg)">도</span><span style="color:#FFC21E;transform:rotate(-3deg)">장</span><span style="color:#2ECC71;transform:rotate(2deg)">깨</span><span style="color:#FF5A3C;transform:rotate(-2deg)">기</span>
+      </div>
     </div>
     <div class="panelbox" id="panelbox">
       <div class="ph">과정 안내</div>
@@ -113,23 +116,23 @@
 </div>
 
 <script>
-const IMW=1344, IMH=756, MXL=430, MXR=160, MY=150, MB=182, BW=IMW+MXL+MXR, BH=IMH+MY+MB;
+const IMW=1344, IMH=756, MXL=430, MXR=160, MY=280, MB=182, BW=IMW+MXL+MXR, BH=IMH+MY+MB;
 const Z=2.0, D=100;
 
 const UNITS=[
-  { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:66, lblTop:false,
+  { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:150, lblTop:false,
     desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
     sessions:[{range:"1~2차시",title:"건강증진과 건강결정요인"},{range:"3~4차시",title:"건강증진과 질병예방"}] },
-  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:645, cy:66, lblTop:false,
+  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:640, cy:210, lblTop:false,
     desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
     sessions:[{range:"5~6차시",title:"의약품·중독 (NIE)"},{range:"7~9차시",title:"정서·정신건강"}] },
-  { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1095, cy:1018, lblTop:true,
+  { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1095, cy:1150, lblTop:true,
     desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 단원이에요.",
     sessions:[{range:"10~13차시",title:"성역할·신체상 / 성적 자기결정권"},{range:"14~16차시",title:"성매개감염병·디지털 성폭력"}] },
-  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1792, cy:566, lblTop:false, live:true,
+  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1792, cy:660, lblTop:false, live:true,
     desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 단원이에요.",
     sessions:[{range:"17~20차시",title:"급·만성 질병 / 감염병·면역·직업병"},{range:"21~23차시",title:"CPR·AED 실습",tool:"cpr.html",liveTool:true},{range:"24~26차시",title:"응급처치 / AED 심화"}] },
-  { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1664, cy:70, lblTop:false,
+  { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1664, cy:165, lblTop:false,
     desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 단원이에요.",
     sessions:[{range:"27~29차시",title:"건강자원과 건강문화"},{range:"30~32차시",title:"기후와 건강 / 미디어 분석 방탈출 / 종합"}] },
 ];
@@ -186,9 +189,7 @@ function kid(x,y,s,uni,skin,hair,pack){
     <path d="M34 38 Q38.5 42 43 38" fill="none" stroke-width="2.4"/>
   </g>`;
 }
-people.innerHTML =
-  kid(720, 910, 1.4, "#2E6BC9", "#F6C9A8", "#3A2A20", "#E8552D") +
-  kid(895, 928, 1.4, "#E0A81C", "#F3BE9A", "#20160F", "#2E9E83");
+people.innerHTML = ""; // 지도 든 학생 일러스트는 생성 이미지로 교체 예정
 
 function fit(){
   const sw=scaler.clientWidth, sh=window.innerHeight;
