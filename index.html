@@ -7,7 +7,7 @@
 <meta name="description" content="2026 부천형 공동교육과정 보건 32차시 수업 지도 — 보건수업 도장깨기" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
 <style>
   :root{ --cobalt:#0143A5; --ink:#15233B; --muted:#6B7482; --line:#E8EAEF; }
   *{box-sizing:border-box;}
@@ -21,23 +21,23 @@
 
   /* 제목 */
   .title{position:absolute;color:#fff;}
-  .title .eye{font-family:'Pretendard',sans-serif;font-size:19px;font-weight:700;letter-spacing:.32em;opacity:.85;margin-bottom:10px;}
+  .title .eye{font-family:'Jua',sans-serif;font-size:27px;font-weight:400;letter-spacing:.04em;opacity:.95;margin-bottom:10px;}
   .title .mk{font-family:'Black Han Sans',sans-serif;font-size:76px;line-height:.98;letter-spacing:0;}
   .title .mk .hl{color:#FFD23F;}
 
   /* 콜아웃 핀 */
-  .pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;}
+  .pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;background:none;border:0;padding:0;font:inherit;line-height:0;}
   .pin .circle{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;
        border:5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.33);transition:transform .15s ease;background:#9ec;}
   .pin .circle img{position:absolute;max-width:none;}
   .pin:hover .circle{transform:scale(1.08);}
-  .pin .num{position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:var(--c);
-       color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;
+  .pin .num{position:absolute;top:-11px;left:-11px;width:44px;height:44px;border-radius:50%;background:var(--c);
+       color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;
        border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Pretendard',sans-serif;}
-  .pin .lbl{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;
-       background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;
+  .pin .lbl{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap;
+       background:#fff;color:var(--ink);font-weight:800;font-size:18.5px;padding:7px 17px;border-radius:999px;
        box-shadow:0 3px 8px rgba(0,0,0,.25);font-family:'Pretendard',sans-serif;}
-  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 8px);}
+  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 11px);}
   .pin.live .circle{border-color:#FFD23F;}
 
   /* 바텀시트 */
@@ -64,7 +64,7 @@
   .btn svg{width:15px;height:15px;}
   .foot-note{margin-top:14px;font-size:11.5px;color:#9AA2AE;text-align:center;line-height:1.7;}
 
-  .copyright{position:absolute;color:rgba(255,255,255,.6);font-size:12px;font-family:'Pretendard',sans-serif;}
+  .copyright{position:absolute;color:rgba(255,255,255,.75);font-size:17px;font-weight:600;font-family:'Pretendard',sans-serif;}
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@ const UNITS=[
   { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:822, cy:70, lblTop:false,
     desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
     sessions:[{range:"1~2차시",title:"건강증진과 건강결정요인"},{range:"3~4차시",title:"건강증진과 질병예방"}] },
-  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:300, by:255, cx:78, cy:430, lblTop:false,
+  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, cx:78, cy:430, lblTop:false, zf:3.4,
     desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
     sessions:[{range:"5~6차시",title:"의약품·중독 (NIE)"},{range:"7~9차시",title:"정서·정신건강"}] },
   { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:700, cy:1000, lblTop:true,
@@ -133,9 +133,10 @@ UNITS.forEach(u=>{
   const b=document.createElement("button");
   b.className="pin"+(u.lblTop?" lblTop":"")+(u.live?" live":"");
   b.style.left=u.cx+"px"; b.style.top=u.cy+"px"; b.style.setProperty('--c',u.c);
-  const ix=D/2 - u.bx*Z, iy=D/2 - u.by*Z;
+  const zf=u.zf||Z;
+  const ix=D/2 - u.bx*zf, iy=D/2 - u.by*zf;
   b.innerHTML=`
-    <div class="circle"><img src="map.png" style="width:${IMW*Z}px;height:${IMH*Z}px;left:${ix}px;top:${iy}px;" alt=""></div>
+    <div class="circle"><img src="map.png" style="width:${IMW*zf}px;height:${IMH*zf}px;left:${ix}px;top:${iy}px;" alt=""></div>
     <div class="num">${u.id}</div>
     <div class="lbl">${u.name}</div>`;
   b.addEventListener("click",()=>openSheet(u.id));
