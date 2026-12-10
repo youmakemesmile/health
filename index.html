@@ -28,8 +28,8 @@
   /* 좌하단 안내 패널 */
   .panelbox{position:absolute;color:#fff;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.22);
        border-radius:20px;padding:22px 24px;text-align:center;}
-  .panelbox .ph{font-family:'Black Han Sans',sans-serif;font-size:30px;color:var(--gold);margin-bottom:6px;}
-  .panelbox .course{font-family:'Black Han Sans',sans-serif;font-size:25px;line-height:1.3;}
+  .panelbox .ph{font-family:'Pretendard',sans-serif;font-weight:800;font-size:29px;color:var(--gold);margin-bottom:6px;letter-spacing:-.3px;}
+  .panelbox .course{font-family:'Pretendard',sans-serif;font-weight:800;font-size:23px;line-height:1.35;letter-spacing:-.3px;}
   .panelbox .sub{font-size:17px;opacity:.8;margin:2px 0 16px;}
   .panelbox .div{height:1px;background:rgba(255,255,255,.2);margin:0 0 14px;}
   .panelbox .nh{font-weight:800;font-size:20px;margin-bottom:9px;color:#DCE7FB;}
@@ -185,8 +185,8 @@ function kid(x,y,s,uni,skin,hair,pack){
 }
 people.innerHTML = "";
 const mkStu=(src,l,t,h,flip)=>{const im=document.createElement('img');im.className='stu';im.src=src;im.style.left=l+'px';im.style.top=t+'px';im.style.height=h+'px';if(flip)im.style.transform='scaleX(-1)';board.appendChild(im);};
-mkStu('student_boy.png', 55, 575, 545, true);
-mkStu('student_girl.png', 340, 695, 455, true);
+mkStu('student_boy.png', 35, 560, 545, true);
+mkStu('student_girl.png', 295, 702, 455, true);
 
 function fit(){
   const sw=scaler.clientWidth, sh=window.innerHeight;
