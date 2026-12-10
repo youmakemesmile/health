@@ -21,20 +21,20 @@
   /* 제목 */
   .title{position:absolute;color:#fff;}
   .title .eye{font-family:'Jua',sans-serif;font-size:28px;letter-spacing:.03em;opacity:.95;margin-bottom:10px;}
-  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:100px;line-height:1.02;color:var(--gold);display:inline-block;}
-  .title .mk .ln{display:block;text-align:right;}
+  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:100px;line-height:1.02;color:var(--gold);}
+  .title .mk .ln{display:block;}
   .title .mk .hl{color:#fff;}
 
   /* 좌하단 안내 패널 */
   .panelbox{position:absolute;color:#fff;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.22);
        border-radius:20px;padding:22px 24px;text-align:center;}
-  .panelbox .ph{font-family:'Black Han Sans',sans-serif;font-size:26px;color:var(--gold);margin-bottom:6px;}
-  .panelbox .course{font-family:'Black Han Sans',sans-serif;font-size:21px;line-height:1.3;}
-  .panelbox .sub{font-size:14px;opacity:.8;margin:2px 0 16px;}
+  .panelbox .ph{font-family:'Black Han Sans',sans-serif;font-size:30px;color:var(--gold);margin-bottom:6px;}
+  .panelbox .course{font-family:'Black Han Sans',sans-serif;font-size:25px;line-height:1.3;}
+  .panelbox .sub{font-size:17px;opacity:.8;margin:2px 0 16px;}
   .panelbox .div{height:1px;background:rgba(255,255,255,.2);margin:0 0 14px;}
-  .panelbox .nh{font-weight:800;font-size:17px;margin-bottom:9px;color:#DCE7FB;}
+  .panelbox .nh{font-weight:800;font-size:20px;margin-bottom:9px;color:#DCE7FB;}
   .panelbox ul{margin:0;padding:0;list-style:none;}
-  .panelbox li{font-size:15px;line-height:1.7;opacity:.92;}
+  .panelbox li{font-size:18px;line-height:1.7;opacity:.92;}
   .panelbox li::before{display:none;}
   .panelbox .note{font-size:12.5px;opacity:.6;margin-top:12px;font-style:italic;}
 
@@ -86,7 +86,7 @@
     <img class="map" id="mapimg" src="map.png" alt="보건 수업 캠퍼스 지도" />
     <svg class="lines" id="lines"></svg>
     <div class="title" id="title">
-      <div class="eye">2026 공동교육과정 · 보건</div>
+      <div class="eye">2026 공동교육과정 · 겨울</div>
       <div class="mk"><span class="ln">보건수업</span><span class="ln hl">도장깨기</span></div>
     </div>
     <div class="panelbox" id="panelbox">
@@ -138,7 +138,7 @@ mapimg.style.left=MXL+"px"; mapimg.style.top=MY+"px"; mapimg.style.width=IMW+"px
 lines.setAttribute("viewBox",`0 0 ${BW} ${BH}`); lines.setAttribute("width",BW); lines.setAttribute("height",BH);
 people.setAttribute("viewBox",`0 0 ${BW} ${BH}`); people.setAttribute("width",BW); people.setAttribute("height",BH);
 document.getElementById("title").style.left="70px"; document.getElementById("title").style.top="60px";
-const pb=document.getElementById("panelbox"); pb.style.left="70px"; pb.style.top="360px"; pb.style.width="340px";
+const pb=document.getElementById("panelbox"); pb.style.left="70px"; pb.style.top="360px"; pb.style.width="384px";
 document.getElementById("cpr").style.left=(BW-430)+"px"; document.getElementById("cpr").style.top=(BH-44)+"px";
 
 // 꺾인 연결선 (스텁 + 대각)
@@ -185,8 +185,8 @@ function kid(x,y,s,uni,skin,hair,pack){
 }
 people.innerHTML = "";
 const mkStu=(src,l,t,h,flip)=>{const im=document.createElement('img');im.className='stu';im.src=src;im.style.left=l+'px';im.style.top=t+'px';im.style.height=h+'px';if(flip)im.style.transform='scaleX(-1)';board.appendChild(im);};
-mkStu('student_boy.png', 125, 660, 470, true);
-mkStu('student_girl.png', 390, 710, 420, true);
+mkStu('student_boy.png', 95, 585, 545, true);
+mkStu('student_girl.png', 360, 650, 480, true);
 
 function fit(){
   const sw=scaler.clientWidth, sh=window.innerHeight;
