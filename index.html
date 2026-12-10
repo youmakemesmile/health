@@ -21,20 +21,21 @@
   /* 제목 */
   .title{position:absolute;color:#fff;}
   .title .eye{font-family:'Jua',sans-serif;font-size:28px;letter-spacing:.03em;opacity:.95;margin-bottom:10px;}
-  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:100px;line-height:1.0;color:#fff;}
-  .title .mk .hl{color:var(--gold);}
+  .title .mk{font-family:'Black Han Sans',sans-serif;font-size:100px;line-height:1.02;color:var(--gold);display:inline-block;}
+  .title .mk .ln{display:block;text-align:justify;text-align-last:justify;}
+  .title .mk .hl{color:#fff;}
 
   /* 좌하단 안내 패널 */
   .panelbox{position:absolute;color:#fff;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.22);
-       border-radius:20px;padding:22px 24px;}
-  .panelbox .ph{font-family:'Black Han Sans',sans-serif;font-size:24px;color:var(--gold);margin-bottom:4px;}
+       border-radius:20px;padding:22px 24px;text-align:center;}
+  .panelbox .ph{font-family:'Black Han Sans',sans-serif;font-size:26px;color:var(--gold);margin-bottom:6px;}
   .panelbox .course{font-weight:800;font-size:20px;line-height:1.35;}
   .panelbox .sub{font-size:14px;opacity:.8;margin:2px 0 16px;}
   .panelbox .div{height:1px;background:rgba(255,255,255,.2);margin:0 0 14px;}
   .panelbox .nh{font-weight:800;font-size:17px;margin-bottom:9px;color:#DCE7FB;}
   .panelbox ul{margin:0;padding:0;list-style:none;}
-  .panelbox li{font-size:15px;line-height:1.7;opacity:.92;padding-left:16px;position:relative;}
-  .panelbox li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .panelbox li{font-size:15px;line-height:1.7;opacity:.92;}
+  .panelbox li::before{display:none;}
   .panelbox .note{font-size:12.5px;opacity:.6;margin-top:12px;font-style:italic;}
 
   /* 콜아웃 핀 */
@@ -46,10 +47,10 @@
   .pin .num{position:absolute;top:-11px;left:-11px;width:46px;height:46px;border-radius:50%;background:var(--c);
        color:#fff;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;
        border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:'Pretendard',sans-serif;}
-  .pin .lbl{position:absolute;left:50%;top:calc(100% + 22px);transform:translateX(-50%);white-space:nowrap;
+  .pin .lbl{position:absolute;left:50%;top:calc(100% + 32px);transform:translateX(-50%);white-space:nowrap;
        color:#fff;font-weight:800;font-size:32px;font-family:'Pretendard',sans-serif;
        text-shadow:0 2px 8px rgba(0,10,40,.7),0 0 3px rgba(0,10,40,.9);}
-  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 22px);}
+  .pin.lblTop .lbl{top:auto;bottom:calc(100% + 32px);}
   .pin.live .circle{border-color:var(--gold);}
 
   .copyright{position:absolute;color:rgba(255,255,255,.78);font-size:17px;font-weight:600;font-family:'Pretendard',sans-serif;}
@@ -86,20 +87,15 @@
     <svg class="lines" id="lines"></svg>
     <div class="title" id="title">
       <div class="eye">2026 공동교육과정 · 보건</div>
-      <div class="mk">보건수업<br><span class="hl">도장깨기</span></div>
+      <div class="mk"><span class="ln">보건수업</span><span class="ln hl">도장깨기</span></div>
     </div>
     <div class="panelbox" id="panelbox">
       <div class="ph">과정 안내</div>
-      <div class="course">2026 부천형 공동교육과정<br>「보건」</div>
+      <div class="course">2026 공동교육과정<br>「보건」</div>
       <div class="sub">전체 32차시 · 5개 단원</div>
       <div class="div"></div>
       <div class="nh">공통 주의사항</div>
-      <ul>
-        <li>매시간 교과서와 활동지를 준비해요</li>
-        <li>실시간 수업은 Zoom으로 진행해요</li>
-        <li>과제는 구글 클래스룸에 제출해요</li>
-      </ul>
-      <div class="note">※ 안내 문구는 알려주시면 채워드려요</div>
+      <ul><li>과제는 구글 클래스룸에 제출해요</li></ul>
     </div>
     <svg id="people" style="position:absolute;top:0;left:0;pointer-events:none;"></svg>
     <div id="pins"></div>
@@ -114,23 +110,23 @@
 </div>
 
 <script>
-const IMW=1344, IMH=756, MXL=430, MXR=160, MY=280, MB=182, BW=IMW+MXL+MXR, BH=IMH+MY+MB;
+const IMW=1344, IMH=756, MXL=430, MXR=160, MY=280, MB=130, BW=IMW+MXL+MXR, BH=IMH+MY+MB;
 const Z=2.0, D=100;
 
 const UNITS=[
-  { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:150, lblTop:false,
+  { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:200, lblTop:false,
     desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
     sessions:[{range:"1~2차시",title:"건강증진과 건강결정요인"},{range:"3~4차시",title:"건강증진과 질병예방"}] },
-  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:640, cy:210, lblTop:false,
+  { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:640, cy:240, lblTop:false,
     desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
     sessions:[{range:"5~6차시",title:"의약품·중독 (NIE)"},{range:"7~9차시",title:"정서·정신건강"}] },
-  { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1095, cy:1150, lblTop:true,
+  { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1235, cy:985, lblTop:false,
     desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 단원이에요.",
     sessions:[{range:"10~13차시",title:"성역할·신체상 / 성적 자기결정권"},{range:"14~16차시",title:"성매개감염병·디지털 성폭력"}] },
-  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1735, cy:660, lblTop:false, live:true,
+  { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1690, cy:655, lblTop:false, live:true,
     desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 단원이에요.",
     sessions:[{range:"17~20차시",title:"급·만성 질병 / 감염병·면역·직업병"},{range:"21~23차시",title:"CPR·AED 실습",tool:"cpr.html",liveTool:true},{range:"24~26차시",title:"응급처치 / AED 심화"}] },
-  { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1664, cy:165, lblTop:false,
+  { id:5, name:"건강자원과 건강문화", c:"#B06FC9", bx:955, by:195, cx:1664, cy:180, lblTop:false,
     desc:"건강자원과 건강문화, 기후와 건강, 미디어·규범 분석을 다루는 마지막 단원이에요.",
     sessions:[{range:"27~29차시",title:"건강자원과 건강문화"},{range:"30~32차시",title:"기후와 건강 / 미디어 분석 방탈출 / 종합"}] },
 ];
@@ -188,9 +184,9 @@ function kid(x,y,s,uni,skin,hair,pack){
   </g>`;
 }
 people.innerHTML = "";
-const mkStu=(src,l,t,h)=>{const im=document.createElement('img');im.className='stu';im.src=src;im.style.left=l+'px';im.style.top=t+'px';im.style.height=h+'px';board.appendChild(im);};
-mkStu('student_boy.png', 120, 770, 330);
-mkStu('student_girl.png', 275, 715, 372);
+const mkStu=(src,l,t,h,flip)=>{const im=document.createElement('img');im.className='stu';im.src=src;im.style.left=l+'px';im.style.top=t+'px';im.style.height=h+'px';if(flip)im.style.transform='scaleX(-1)';board.appendChild(im);};
+mkStu('student_boy.png', 95, 690, 430, false);
+mkStu('student_girl.png', 320, 685, 430, true);
 
 function fit(){
   const sw=scaler.clientWidth, sh=window.innerHeight;
