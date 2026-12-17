@@ -117,15 +117,21 @@ const UNITS=[
   { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:200, lblTop:false,
     desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
     sessions:[
-      {range:"1차시",title:"건강증진과 건강결정요인", book:"",
+      {range:"1차시",title:"오리엔테이션 · 건강의 개념과 건강영향요인", book:"",
         pad:"https://padlet.com/nayahhs/01-_-s026er26qtgpcn4kuy5t",
         quiz:"https://arcade.padlet.com/game/GjxBDD4XK6?link_shared=1",
         room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjUxNTUx"},
-      {range:"2차시",title:"건강증진과 건강결정요인", book:"",
+      {range:"2차시",title:"오리엔테이션 · 건강의 개념과 건강영향요인", book:"",
         pad:"https://padlet.com/nayahhs/02-_-smart-s026etrhk50ccehiiagk",
         quiz:"https://arcade.padlet.com/game/VjBxnz20KJ?link_shared=1",
         room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjUxNTUx"},
-      {range:"3~4차시",title:"건강증진과 질병예방"}
+      {range:"3차시",title:"생애주기 건강관리 / 건강관리 제도와 역사 / 건강옹호",
+        pad:"https://padlet.com/nayahhs/03-_-s026ett9rhcbgdwba7k2",
+        quiz:"https://arcade.padlet.com/game/vKPv2QEwjg?link_shared=1",
+        room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjQ2ODgz"},
+      {range:"4차시",title:"생애주기 건강관리 / 건강관리 제도와 역사 / 건강옹호", noPad:true,
+        quiz:"https://arcade.padlet.com/game/ajydAnGJrN?link_shared=1",
+        room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjQ2ODgz"}
     ] },
   { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:640, cy:240, lblTop:false,
     desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
@@ -229,7 +235,7 @@ function openSheet(id){
         ? `<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
         : `<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
     bs += mk(s.room,'book','클래스룸 워크북');
-    bs += mk(s.pad,'share','패들렛');
+    if(!s.noPad) bs += mk(s.pad,'share','패들렛');
     if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
