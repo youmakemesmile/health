@@ -116,7 +116,17 @@ const Z=2.0, D=100;
 const UNITS=[
   { id:1, name:"건강증진과 질병예방", c:"#F2A33C", bx:688, by:296, cx:1125, cy:200, lblTop:false,
     desc:"건강의 의미와 건강결정요인, 건강증진과 질병예방을 다루는 출발 단원이에요.",
-    sessions:[{range:"1~2차시",title:"건강증진과 건강결정요인"},{range:"3~4차시",title:"건강증진과 질병예방"}] },
+    sessions:[
+      {range:"1차시",title:"건강증진과 건강결정요인", book:"",
+        pad:"https://padlet.com/nayahhs/01-_-s026er26qtgpcn4kuy5t",
+        quiz:"https://arcade.padlet.com/game/GjxBDD4XK6?link_shared=1",
+        room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjUxNTUx"},
+      {range:"2차시",title:"건강증진과 건강결정요인", book:"",
+        pad:"https://padlet.com/nayahhs/02-_-smart-s026etrhk50ccehiiagk",
+        quiz:"https://arcade.padlet.com/game/VjBxnz20KJ?link_shared=1",
+        room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0MjUxNTUx"},
+      {range:"3~4차시",title:"건강증진과 질병예방"}
+    ] },
   { id:2, name:"정서와 정신건강", c:"#27AE8E", bx:278, by:232, zf:3.4, cx:640, cy:240, lblTop:false,
     desc:"의약품과 중독, 정서·정신건강을 배우는 단원이에요.",
     sessions:[{range:"5~6차시",title:"의약품·중독 (NIE)"},{range:"7~9차시",title:"정서·정신건강"}] },
@@ -202,7 +212,8 @@ const sheet=document.getElementById("sheet"), backdrop=document.getElementById("
 const ICON={tool:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/>',
   book:'<path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
-  send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'};
+  send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  quiz:'<rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12.5h3.2M8.6 10.9v3.2"/><circle cx="16" cy="11.5" r="1.1"/><circle cx="18.4" cy="14" r="1.1"/>'};
 const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 function openSheet(id){
   const u=UNITS.find(x=>x.id===id);
@@ -210,12 +221,19 @@ function openSheet(id){
     <h2>${u.name}</h2></div><button class="xbtn" onclick="closeSheet()" aria-label="닫기">✕</button></div>
     <p class="pdesc">${u.desc}</p>`;
   u.sessions.forEach(s=>{
-    const live=s.liveTool&&s.tool;
-    const tb=live?`<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
-                 :`<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
+    const mk=(val,icon,label)=> val
+        ? `<a class="btn" style="color:${u.c};border-color:${u.c}" href="${val}" target="_blank" rel="noopener">${sv(icon)} ${label}</a>`
+        : `<span class="btn soon">${sv(icon)} ${label} 준비 중</span>`;
+    let bs='';
+    if(s.tool) bs += s.liveTool
+        ? `<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
+        : `<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
+    bs += mk(s.book,'book','워크북');
+    bs += mk(s.pad,'share','패들렛');
+    if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
+    bs += mk(s.room,'send','클래스룸');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
-      <div class="btns">${tb}<span class="btn soon">${sv('book')} 워크북 받기</span>
-      <span class="btn soon">${sv('share')} 패들렛</span><span class="btn soon">${sv('send')} 클래스룸 제출</span></div></div>`;
+      <div class="btns">${bs}</div></div>`;
   });
   sheetbody.innerHTML=h; sheet.classList.add("on"); backdrop.classList.add("on");
 }
