@@ -30,7 +30,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import {
   HeartPulse, Play, Pause, RotateCcw, Volume2, VolumeX, Hand,
-  Wind, Ruler, Gauge, Music2, CheckCircle2,
+  Wind, Ruler, Gauge, Music2, CheckCircle2, Timer,
   Zap, Smartphone, Monitor, Phone, MapPin, ListChecks, ArrowRight, AlertCircle,
 } from "lucide-react";
 
@@ -52,6 +52,11 @@ const C = {
 const BPMS = [100, 110, 120];
 const TARGET_MIN = 100;
 const TARGET_MAX = 120;
+const SET_MS = 120000; // 2분 연속 모드 한 세트 길이
+const fmtTime = (ms) => {
+  const sec = Math.ceil(ms / 1000);
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+};
 
 function Trainer() {
   const [mode, setMode] = useState("pacer"); // 'pacer' | 'practice'
@@ -62,6 +67,9 @@ function Trainer() {
   const [comp, setComp] = useState(0);
   const [cycles, setCycles] = useState(0);
   const [breath, setBreath] = useState(false);
+  const [style, setStyle] = useState("nonstop"); // 'nonstop' (2분 연속) | 'cycle' (30:2)
+  const [remain, setRemain] = useState(SET_MS);
+  const [setDone, setSetDone] = useState(false);
 
   // practice
   const [tapCount, setTapCount] = useState(0);
@@ -70,6 +78,7 @@ function Trainer() {
   const audioRef = useRef(null);
   const tapTimesRef = useRef([]);
   const pressTimer = useRef(null);
+  const remainRef = useRef(SET_MS);
   const soundRef = useRef(sound);
   useEffect(() => { soundRef.current = sound; }, [sound]);
 
@@ -110,12 +119,49 @@ function Trainer() {
       flashPress(beatMs * 0.42);
       setComp((c) => {
         const n = c + 1;
-        if (n % 30 === 0) { setBreath(true); setCycles((cy) => cy + 1); }
+        if (style === "cycle" && n % 30 === 0) { setBreath(true); setCycles((cy) => cy + 1); }
         return n;
       });
     }, beatMs);
     return () => clearInterval(id);
-  }, [mode, running, bpm, breath, click, flashPress]);
+  }, [mode, running, bpm, breath, style, click, flashPress]);
+
+  // 2분 연속: 남은 시간 (멈추면 그 자리에서 이어짐)
+  useEffect(() => {
+    if (mode !== "pacer" || style !== "nonstop" || !running) return;
+    const endAt = performance.now() + remainRef.current;
+    const id = setInterval(() => {
+      const left = Math.max(0, endAt - performance.now());
+      remainRef.current = left;
+      setRemain(left);
+      if (left === 0) {
+        setRunning(false);
+        setSetDone(true);
+        [0, 180, 360].forEach((d) => setTimeout(() => click(true), d));
+      }
+    }, 100);
+    return () => clearInterval(id);
+  }, [mode, style, running, click]);
+
+  // 페이서가 도는 동안 화면이 꺼지지 않게 (지원하는 기기에서만)
+  useEffect(() => {
+    if (!running || !navigator.wakeLock) return;
+    let lock = null, off = false;
+    const request = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const l = await navigator.wakeLock.request("screen");
+        if (off) l.release(); else lock = l;
+      } catch (e) { /* 지원하지 않으면 그냥 진행 */ }
+    };
+    request();
+    document.addEventListener("visibilitychange", request);
+    return () => {
+      off = true;
+      document.removeEventListener("visibilitychange", request);
+      if (lock) lock.release();
+    };
+  }, [running]);
 
   // Practice: spacebar
   useEffect(() => {
@@ -144,14 +190,21 @@ function Trainer() {
     }
   }, [ensureAudio, click, flashPress]);
 
-  const startPacer = () => { ensureAudio(); setRunning(true); };
+  const resetTimer = () => { remainRef.current = SET_MS; setRemain(SET_MS); setSetDone(false); };
+  const startPacer = () => {
+    ensureAudio();
+    if (setDone) { setComp(0); resetTimer(); }
+    setRunning(true);
+  };
   const stopPacer = () => setRunning(false);
 
   const resetAll = () => {
     setRunning(false); setComp(0); setCycles(0); setBreath(false);
     setTapCount(0); setTapBpm(null); tapTimesRef.current = [];
+    resetTimer();
   };
 
+  const switchStyle = (v) => { if (v === style) return; resetAll(); setStyle(v); };
   const switchMode = (m) => { if (m === mode) return; resetAll(); setMode(m); };
 
   const zone =
@@ -235,6 +288,21 @@ function Trainer() {
             {mode === "pacer" && (
               <>
                 <div className="flex items-center gap-2 mb-2 text-xs font-semibold" style={{ color: C.muted }}>
+                  <Timer size={14} /> 압박 방식
+                </div>
+                <div className="flex gap-2 mb-4">
+                  {[["nonstop", "2분 연속"], ["cycle", "30:2 (인공호흡)"]].map(([v, label]) => (
+                    <button key={v} onClick={() => switchStyle(v)}
+                      className="flex-1 rounded-lg py-2 text-sm font-extrabold transition"
+                      style={{
+                        background: style === v ? C.brand : C.mint,
+                        color: style === v ? "#fff" : C.brand,
+                      }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 mb-2 text-xs font-semibold" style={{ color: C.muted }}>
                   <Gauge size={14} /> 압박 속도
                 </div>
                 <div className="flex gap-2 mb-4">
@@ -255,12 +323,14 @@ function Trainer() {
 
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <Stat label="총 압박" value={comp} color={C.red} />
-                  <Stat label="주기 (30:2)" value={cycles} color={C.brand2} />
+                  {style === "nonstop"
+                    ? <Stat label="남은 시간" value={fmtTime(remain)} color={C.brand2} />
+                    : <Stat label="주기 (30:2)" value={cycles} color={C.brand2} />}
                 </div>
 
                 <div className="flex gap-2">
                   {!running
-                    ? <BigBtn onClick={startPacer} bg={C.brand} icon={Play}>시작</BigBtn>
+                    ? <BigBtn onClick={startPacer} bg={C.brand} icon={Play}>{setDone ? "한 세트 더" : "시작"}</BigBtn>
                     : <BigBtn onClick={stopPacer} bg={C.amber} icon={Pause}>멈춤</BigBtn>}
                   <IconBtn onClick={() => setSound((s) => !s)} icon={sound ? Volume2 : VolumeX} />
                   <IconBtn onClick={resetAll} icon={RotateCcw} />
@@ -308,6 +378,20 @@ function Trainer() {
           </div>
         </div>
       </div>
+
+      {/* 2분 연속 완료 */}
+      {setDone && mode === "pacer" && (
+        <div className="rounded-2xl p-5 mt-4 flex items-center gap-3"
+             style={{ background: "#EAF1FA", border: "1px solid #C9DCF2" }}>
+          <div className="rounded-full flex items-center justify-center shrink-0" style={{ width: 44, height: 44, background: C.brand }}>
+            <CheckCircle2 size={22} color="#fff" />
+          </div>
+          <div>
+            <div className="font-extrabold" style={{ color: "#1E3A5F" }}>2분 연속 압박 완료!</div>
+            <div className="text-xs" style={{ color: "#3E5A7A" }}>잠깐 쉬면서 워크북에 기록해요. 실제 상황에서는 2분마다 다른 사람과 교대해요.</div>
+          </div>
+        </div>
+      )}
 
       {/* Breath overlay */}
       {breath && mode === "pacer" && (
