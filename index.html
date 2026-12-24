@@ -257,9 +257,9 @@ function openSheet(id){
         ? `<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
         : `<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
     bs += mk(s.room,'book','클래스룸 워크북');
+    if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
     if(!s.noPad) bs += mk(s.pad,'share','패들렛');
     if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
-    if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
   });
