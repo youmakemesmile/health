@@ -146,6 +146,7 @@ const UNITS=[
       {range:"7차시",title:"정서·정신건강",
         pad:"https://padlet.com/nayahhs/07-_-s026fh3v5mw5nlkpyktp",
         quiz:"https://arcade.padlet.com/game/LjkvXlqQrO?link_shared=1",
+        menti:"https://www.menti.com/alb6azrsvp1r",
         room:"https://classroom.google.com/w/ODk2MjMxNzg1NzU2/tc/ODk0MzY0NDMxOTgw"},
       {range:"8차시",title:"정서·정신건강",
         pad:"https://padlet.com/nayahhs/08-_-s026fh6y64bmbjnukn3a",
@@ -237,7 +238,8 @@ const ICON={tool:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="
   book:'<path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
-  quiz:'<rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12.5h3.2M8.6 10.9v3.2"/><circle cx="16" cy="11.5" r="1.1"/><circle cx="18.4" cy="14" r="1.1"/>'};
+  quiz:'<rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 12.5h3.2M8.6 10.9v3.2"/><circle cx="16" cy="11.5" r="1.1"/><circle cx="18.4" cy="14" r="1.1"/>',
+  menti:'<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="5" width="3" height="13"/><rect x="16" y="14" width="3" height="4"/>'};
 const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 function openSheet(id){
   const u=UNITS.find(x=>x.id===id);
@@ -255,6 +257,7 @@ function openSheet(id){
     bs += mk(s.room,'book','클래스룸 워크북');
     if(!s.noPad) bs += mk(s.pad,'share','패들렛');
     if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
+    if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
   });
