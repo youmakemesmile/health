@@ -159,7 +159,16 @@ const UNITS=[
     ] },
   { id:3, name:"성과 건강", c:"#E8552D", bx:650, by:560, cx:1235, cy:1045, lblTop:false,
     desc:"성역할·신체상, 성적 자기결정권, 성매개감염병·디지털 성폭력을 다루는 단원이에요.",
-    sessions:[{range:"10~13차시",title:"성역할·신체상 / 성적 자기결정권"},{range:"14~16차시",title:"성매개감염병·디지털 성폭력"}] },
+    sessions:[
+      {range:"10차시",title:"성역할·신체상 / 성적 자기결정권",
+        pad:["https://padlet.com/nayahhs/10-_-1-s026fhc9njyim9w594nt",
+             "https://padlet.com/nayahhs/10-_-2-vs-s026fhkqpclvtjhxjt9y",
+             "https://padlet.com/nayahhs/10-_-3-s026fhps9lteentefvqn"]},
+      {range:"11차시",title:"성역할·신체상 / 성적 자기결정권"},
+      {range:"12차시",title:"성역할·신체상 / 성적 자기결정권"},
+      {range:"13차시",title:"성역할·신체상 / 성적 자기결정권"},
+      {range:"14~16차시",title:"성매개감염병·디지털 성폭력"}
+    ] },
   { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1720, cy:730, lblTop:false, live:true,
     desc:"급·만성 질병과 감염병·면역, 그리고 CPR·AED 응급처치를 익히는 단원이에요.",
     sessions:[{range:"17~20차시",title:"급·만성 질병 / 감염병·면역·직업병"},{range:"21~23차시",title:"CPR·AED 실습",tool:"cpr.html",liveTool:true},{range:"24~26차시",title:"응급처치 / AED 심화"}] },
@@ -258,7 +267,10 @@ function openSheet(id){
         : `<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
     bs += mk(s.room,'book','클래스룸 워크북');
     if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
-    if(!s.noPad) bs += mk(s.pad,'share','패들렛');
+    if(!s.noPad){
+      if(Array.isArray(s.pad)) s.pad.forEach((pu,i)=>{ bs += mk(pu,'share','패들렛'+(i+1)); });
+      else bs += mk(s.pad,'share','패들렛');
+    }
     if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
