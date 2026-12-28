@@ -74,6 +74,7 @@
   .ses .stitle{font-size:14.5px;font-weight:800;margin:2px 0 11px;letter-spacing:-.3px;}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
   .btns .brk{flex-basis:100%;height:0;}
+  .btns .sublab{align-self:center;font-weight:800;font-size:12.5px;opacity:.85;margin-right:2px;}
   .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:11px;
        text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--ink);}
   .btn.primary{color:#fff;border:0;} .btn.soon{background:#F3F4F6;color:#A6ADB8;border-color:#EDEFF2;cursor:default;}
@@ -169,10 +170,12 @@ const UNITS=[
              "https://padlet.com/nayahhs/10-_-4-s026fhrdewurz9k9pp80",
              "https://padlet.com/nayahhs/11-_-s026fhv8u5nyw4gz60o5"]},
       {range:"12~13차시",title:"성역할·신체상 / 성적 자기결정권",
-        menti:"https://www.menti.com/alri773qvn17",
-        pad:"https://padlet.com/nayahhs/12-_-s026fhy2iosg2l3ugphb",
-        quiz:["https://arcade.padlet.com/game/lp8Ve48lrX?link_shared=1",
-              "https://arcade.padlet.com/game/kK4AGlnWrl?link_shared=1"]},
+        sub:[
+          {label:"12차시", menti:"https://www.menti.com/alri773qvn17",
+            pad:"https://padlet.com/nayahhs/12-_-s026fhy2iosg2l3ugphb"},
+          {label:"13차시", quiz:["https://arcade.padlet.com/game/lp8Ve48lrX?link_shared=1",
+                                 "https://arcade.padlet.com/game/kK4AGlnWrl?link_shared=1"]}
+        ]},
       {range:"14~16차시",title:"성매개감염병·디지털 성폭력"}
     ] },
   { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1720, cy:730, lblTop:false, live:true,
@@ -272,17 +275,20 @@ function openSheet(id){
         ? `<a class="btn primary" style="background:${u.c}" href="${s.tool}">${sv('tool')} 웹도구 열기</a>`
         : `<span class="btn soon">${sv('tool')} 웹도구 준비 중</span>`;
     bs += mk(s.room,'book','클래스룸 워크북');
-    if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
-    if(!s.noPad){
-      if(Array.isArray(s.pad)){
-        bs += '<div class="brk"></div>';
-        s.pad.forEach((pu,i)=>{ bs += mk(pu,'share','패들렛'+(i+1)); });
-      } else bs += mk(s.pad,'share','패들렛');
-    }
-    if('quiz' in s){
-      if(Array.isArray(s.quiz)) s.quiz.forEach((qu,i)=>{ bs += mk(qu,'quiz','퀴즈'+(i+1)); });
-      else bs += mk(s.quiz,'quiz','퀴즈');
-    }
+    const grp=(o,ph)=>{let x='';
+      if('menti' in o) x += mk(o.menti,'menti','멘티미터');
+      if(!o.noPad && (ph || ('pad' in o))){
+        if(Array.isArray(o.pad)){ x += '<div class="brk"></div>'; o.pad.forEach((pu,i)=>{ x += mk(pu,'share','패들렛'+(i+1)); }); }
+        else x += mk(o.pad,'share','패들렛');
+      }
+      if('quiz' in o){
+        if(Array.isArray(o.quiz)) o.quiz.forEach((qu,i)=>{ x += mk(qu,'quiz','퀴즈'+(i+1)); });
+        else x += mk(o.quiz,'quiz','퀴즈');
+      }
+      return x;};
+    if(Array.isArray(s.sub)){
+      s.sub.forEach(g=>{ bs += '<div class="brk"></div>'; if(g.label) bs += `<span class="sublab" style="color:${u.c}">${g.label}</span>`; bs += grp(g,false); });
+    } else bs += grp(s,true);
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
   });
