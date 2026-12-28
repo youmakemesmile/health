@@ -73,6 +73,7 @@
   .ses .range{font-size:11px;font-weight:800;letter-spacing:.04em;}
   .ses .stitle{font-size:14.5px;font-weight:800;margin:2px 0 11px;letter-spacing:-.3px;}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
+  .btns .brk{flex-basis:100%;height:0;}
   .btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:11px;
        text-decoration:none;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--ink);}
   .btn.primary{color:#fff;border:0;} .btn.soon{background:#F3F4F6;color:#A6ADB8;border-color:#EDEFF2;cursor:default;}
@@ -271,8 +272,10 @@ function openSheet(id){
     bs += mk(s.room,'book','클래스룸 워크북');
     if('menti' in s) bs += mk(s.menti,'menti','멘티미터');
     if(!s.noPad){
-      if(Array.isArray(s.pad)) s.pad.forEach((pu,i)=>{ bs += mk(pu,'share','패들렛'+(i+1)); });
-      else bs += mk(s.pad,'share','패들렛');
+      if(Array.isArray(s.pad)){
+        bs += '<div class="brk"></div>';
+        s.pad.forEach((pu,i)=>{ bs += mk(pu,'share','패들렛'+(i+1)); });
+      } else bs += mk(s.pad,'share','패들렛');
     }
     if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
