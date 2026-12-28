@@ -170,7 +170,8 @@ const UNITS=[
              "https://padlet.com/nayahhs/11-_-s026fhv8u5nyw4gz60o5"]},
       {range:"12~13차시",title:"성역할·신체상 / 성적 자기결정권",
         menti:"https://www.menti.com/alri773qvn17",
-        pad:"https://padlet.com/nayahhs/12-_-s026fhy2iosg2l3ugphb"},
+        pad:"https://padlet.com/nayahhs/12-_-s026fhy2iosg2l3ugphb",
+        quiz:"https://arcade.padlet.com/game/kK4AGlnWrl?link_shared=1"},
       {range:"14~16차시",title:"성매개감염병·디지털 성폭력"}
     ] },
   { id:4, name:"건강안전과 응급처치", c:"#E03131", bx:1050, by:372, cx:1720, cy:730, lblTop:false, live:true,
@@ -277,7 +278,10 @@ function openSheet(id){
         s.pad.forEach((pu,i)=>{ bs += mk(pu,'share','패들렛'+(i+1)); });
       } else bs += mk(s.pad,'share','패들렛');
     }
-    if('quiz' in s) bs += mk(s.quiz,'quiz','퀴즈');
+    if('quiz' in s){
+      if(Array.isArray(s.quiz)) s.quiz.forEach((qu,i)=>{ bs += mk(qu,'quiz','퀴즈'+(i+1)); });
+      else bs += mk(s.quiz,'quiz','퀴즈');
+    }
     h+=`<div class="ses"><div class="range" style="color:${u.c}">${s.range}</div><div class="stitle">${s.title}</div>
       <div class="btns">${bs}</div></div>`;
   });
